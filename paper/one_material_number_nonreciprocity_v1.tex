@@ -1,0 +1,1127 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array,needspace,bm}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={One Material Number Limits Optical Isolators and Violations of Kirchhoff's (1860) Radiation Law in Linear Passive Bodies of Any Shape},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[One material number limits nonreciprocity]{One Material Number Limits Optical Isolators and Violations of Kirchhoff's (1860) Radiation Law in Linear Passive Bodies of Any Shape}
+\author{Dave Goel}
+\subjclass[2020]{Primary 78A25; Secondary 78A40, 80A21, 47A40}
+\keywords{Lorentz reciprocity, Kirchhoff's law of thermal radiation, optical isolators, circulators, passivity, near-field radiative heat transfer, photon thermal Hall effect, causal sum rules, radiative torque, magneto-optics, scattering operators}
+
+\newcommand{\ImH}{\operatorname{Im}_H}
+\newcommand{\ReH}{\operatorname{Re}_H}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\NR}{\mathrm{NR}}
+\newcommand{\Gnr}{\Gamma_{\mathrm{NR}}}
+\newcommand{\Dmax}{\Delta_{\max}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arsech}{\operatorname{arsech}}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25746903}{December 29, 2026, 09:15 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/BZWVV.KLGGM}{mathpreprints.org/BZWVV.KLGGM}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Magnetized semiconductors and magneto-optical garnets break Lorentz reciprocity. That makes optical isolators possible, and it lets a hot body emit into a channel more, or less, than it absorbs from it, against Kirchhoff's law of thermal radiation. We prove that one number limits both effects for every bounded three-dimensional body made of local, linear, time-invariant, passive material, whatever its shape and whatever passive reciprocal surroundings it has. This number $\Gamma$ is the largest pointwise ratio of nonreciprocity to loss in the material; for a magnetized Drude semiconductor it is the electron mobility times the magnetic field, at every frequency. \emph{Kirchhoff's law:} in every channel of a body at uniform temperature, the emissivity $e$ and the absorptivity $\alpha$ satisfy $|e-\alpha|\le\Delta_{\max}(\Gamma)<1$ with an explicit function $\Delta_{\max}$, for example $\Delta_{\max}(1)=\sqrt{10\sqrt5-22}\approx0.60$, and $|e-\alpha|\le\Gamma(1+\Gamma^2)^{-1/2}(e+\alpha)$. Ideal passive networks attain the ceiling $\Delta_{\max}$, and computed slabs with the Drude parameters of InAs, magnetized along the incident light, reach $96.8$ to $99.99$ percent of it for $\Gamma$ from $0.1$ to $5$. \emph{Isolators and circulators:} an ideal two-port isolator loses at least the fraction $1/(1+\Gamma^2)$ of the forward power, whereas an ideal symmetric circulator with $N\ge3$ ports, matched and without leakage, loses at least an explicit fraction that decays only like $c_N/\Gamma$, with $c_3=\sqrt3$ and $c_4=2$. Ideal passive networks attain both floors. Leakage between the ports can lower the constant $c_N$ but not the order $1/\Gamma$. \emph{Near-field heat transfer:} we extend the known singular-value bound to nonreciprocal bodies. For two bodies in vacuum, the difference between the two directions of heat transfer is at most their coupling to the far field, and the circulating heat current that a third, nonreciprocal body drives between two reciprocal ones is bounded by its $\Gamma$ and its coupling to both. \emph{Broadband limits:} for causal materials with standard regularity at low and high frequency, the violation of Kirchhoff's law integrated over all wavelengths is bounded by the thickness of a slab on a mirror, or by the static polarizability of a body. \emph{Torque:} a rotationally symmetric body radiates, in each pair of azimuthal orders $\pm m$, angular momentum at a rate of at most $(m/\omega)\,\Gamma(1+\Gamma^2)^{-1/2}$ times the power radiated in that pair, and for $m=1$ a magnetized Drude sphere at a suitable frequency approaches equality as its radius tends to zero. Published measurements on InAs emitters and garnet devices are consistent with the bounds.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/BZWVV.KLGGM}{mathpreprints.org/BZWVV.KLGGM} and \href{https://github.com/david44hello/paper_one_material_number_nonreciprocity/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 09:15 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25746903}{doi:10.5281/zenodo.25746903} (latest \href{https://doi.org/10.5281/zenodo.25746902}{25746902}) \textperiodcentered{} \href{https://github.com/david44hello/paper_one_material_number_nonreciprocity/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_one_material_number_nonreciprocity/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+A material breaks Lorentz reciprocity when the scattering operator $S$ of a body made of it can differ from its transpose $S^T$~\cite{Kong1972,Asadchy2020}. Magnetized semiconductors, magneto-optical garnets, and magnetic topological semimetals do this. The effect is used in optical isolators and circulators~\cite{Carlin1955,Jalas2013,Yan2020,Ren2026}. It also lets the emissivity $e$ of a hot body differ from its absorptivity $\alpha$ in the same channel, against Kirchhoff's law of thermal radiation~\cite{ZhuFan2014,GuoFan2022,Shayegan2023,Pajovic2024,CuiRaman2026,Christiansen2026,Jiang2026}. It drives heat currents that circulate among three bodies in thermal equilibrium~\cite{ZhuFan2016,Fan2020,GuoFan2020,Biehs2021}, and it makes thermal radiation carry away angular momentum~\cite{Khandekar2020,Gao2021,BenAbdallah2026,Shah2026}.
+
+How strong can these effects be in a real material, which always has some loss? This paper answers the question with one number. At every point, compare the nonreciprocal part of the material tensors with their lossy part. The largest value of this ratio in the body is the \emph{material invariant} $\Gnr(\omega)$ of Definition~\ref{def:gamma} (written $\Gamma$ in the abstract). For a gyrotropic material whose permittivities for the two circular polarizations are $\varepsilon_+$ and $\varepsilon_-$, it is
+\[
+\Gnr=\frac{|\varepsilon_+-\varepsilon_-|}{2\sqrt{\operatorname{Im}\varepsilon_+\,\operatorname{Im}\varepsilon_-}}.
+\]
+For a magnetized Drude semiconductor this equals $\mu_e|B_0|$, the electron mobility times the magnetic field, at every frequency and for every carrier density. For a garnet with weak gyrotropy it is proportional to the usual Faraday figure of merit: $\Gnr\approx1$ corresponds to $6.6$ degrees of rotation per decibel of loss. A larger, cleverly shaped, or resonant body has the same $\Gnr$ as a small piece of the same material. Therefore every bound by $\Gnr$ alone holds for all shapes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_kirchhoff_and_isolators.pdf}
+\caption{Two limits set by the material invariant $\Gnr$. (a)~The largest possible difference between emissivity and absorptivity in one channel (black curve, Theorem~\ref{thm:kirchhoff}), and the ceiling for the ratio $|e-\alpha|/(e+\alpha)$ (dashed). Red and orange: computed InAs slabs on a mirror (Table~\ref{tab:slabs}). Blue: computed arrays of dipoles in four shapes. Green stars: measured reflectance contrasts of InAs emitters~\cite{Pajovic2024,Christiansen2026}. Crosses and purple circles: slabs computed in~\cite{Jiang2026}. For the topological magnets, $\Gnr$ is taken at a frequency that can differ from that of the emission peak, so they do not test the theorem; this can explain the two open circles (Section~\ref{sec:validation}). (b)~The smallest possible insertion loss of an ideal two-port isolator (teal) and of ideal symmetric circulators with three and four ports, matched and without leakage (red, purple; Theorem~\ref{thm:master}), with ideal networks that attain these floors, and the measured loss of garnet devices~\cite{Zhang2019,Yan2020,Ren2026}. The upper axis converts $\Gnr$ into the Faraday figure of merit.}
+\label{fig:kirchhoff_isolators}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{What was known, and what this paper proves for local, linear, time-invariant, passive media. The exact hypotheses stand in the theorems.}
+\label{tab:overview}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Question & Known before & Proved here \\
+\midrule
+Isolators and circulators &
+No isolation without loss~\cite{Carlin1955,Jalas2013}; the two-port inequality for guided networks~\cite{SchaugPettersen1959} and for conducting sheets, there with the Drude value $(\mu_eB_0)^2$~\cite{Tamagnone2014}; limits for coupled-mode cavities~\cite{Mann2019} &
+A factorization of $S-S^T$ for every bounded bianisotropic body. An ideal two-port isolator can lose as little as $(1+\Gnr^2)^{-1}$, but an ideal symmetric circulator loses at least about $c_N/\Gnr$, with an exact formula; ideal networks attain both (Theorem~\ref{thm:master}). Leakage lowers $c_N$, not the order $\Gnr^{-1}$ (Remark~\ref{rem:leakage}) \\ \addlinespace
+Kirchhoff's law &
+Exact relations between $e$ and $\alpha$ of modes and of the adjoint body~\cite{ZhuFan2014,Miller2017,GuoFan2022}; $|e-\alpha|\le1$ from passivity~\cite{GuoFan2024}; a bound for ultra-thin films, averaged over angles and integrated over frequency~\cite{Konabe2026} &
+$|e-\alpha|\le\Dmax(\Gnr)<1$ in every channel, for every shape and at every single frequency; the constant is sharp for passive networks (Theorem~\ref{thm:kirchhoff}) \\ \addlinespace
+Near-field heat transfer &
+Singular-value bounds for reciprocal bodies~\cite{Molesky2020,Venkataram2020}; equal transfer in both directions between planar bodies~\cite{Fan2020}; conservation laws for many bodies~\cite{ZhuGuoFan2018,GuoFan2020} &
+The singular-value bound without reciprocity; for two bodies in vacuum, the difference between the two directions is bounded by their coupling to the far field; a bound on the asymmetry caused by a third body (Theorem~\ref{thm:rht}) \\ \addlinespace
+All wavelengths &
+Sum rules for absorbers on a mirror~\cite{Rozanov2000} and for extinction~\cite{Purcell1969,Sohl2007}; causality rules for scattering matrices~\cite{Han2026} &
+Bounds on the integral of $|e-\alpha|$ by the slab thickness, or by the static polarizability of the body, with a factor from $\Gnr$ (Theorem~\ref{thm:broadband}) \\ \addlinespace
+Torque and helicity &
+Bounds on torque by transferred heat in enclosing configurations, without a material factor~\cite{Shah2026}; spin-resolved radiation laws~\cite{Khandekar2020,Gao2021,BenAbdallah2026} &
+The torque in each azimuthal order is smaller by at least the factor $\Gnr/\sqrt{1+\Gnr^2}$; small Drude spheres approach this limit (Theorem~\ref{thm:torque}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Kirchhoff's law} Zhu and Fan~\cite{ZhuFan2014} showed that a magnetized structure can come close to $|e-\alpha|=1$. Passivity alone gives no better bound than $1$, however weak the magnetic effect is. In their tutorial on electromagnetic limits, Miller and Monticone~\cite{MillerMonticone2026} posed this as Open Question~8: whether passivity-only bounds on absorptivity, emissivity, and their contrast can be tightened using material and volume constraints. Theorem~\ref{thm:kirchhoff} answers the material-constraint part for the contrast $|e-\alpha|$ and the joint pair $(\alpha,e)$ for bodies of any shape, and Theorem~\ref{thm:broadband} brings in slab thickness or static polarizability for the wavelength-integrated contrast; single-frequency volume constraints and bounds on $\alpha$ or $e$ alone remain open. Theorem~\ref{thm:kirchhoff} gives the missing dependence on the material. For every channel of a body at uniform temperature,
+\[
+|e-\alpha|\;\le\;\Dmax(\Gnr)<1,\qquad
+\frac{|e-\alpha|}{e+\alpha}\;\le\;\frac{\Gnr}{\sqrt{1+\Gnr^2}},
+\]
+where $\Dmax(\Gnr)=\frac{4}{3\sqrt3}\Gnr+O(\Gnr^3)$ for small $\Gnr$ and $1-\Gnr^{-2}+O(\Gnr^{-4})$ for large $\Gnr$. An example: the doped InAs wafer of~\cite{Pajovic2024} in a field of $0.16$ tesla has $\Gnr=0.185$ in its Drude model at room temperature, so no structure at uniform temperature whose nonreciprocal part is made of this material can have $|e-\alpha|$ above $0.141$ in this field. The reflectance contrast of about $0.10$ measured on the flat wafer is already $71$ percent of that. More mobility or more field raises the ceiling; a better shape does not.
+
+\paragraph{Isolators and circulators} The best two-port isolator absorbs the backward wave inside the magnetic material. A symmetric circulator sends it to another port instead. Theorem~\ref{thm:master} shows that this choice of architecture changes the scaling of the unavoidable loss: the floor falls like $\Gnr^{-2}$ for the isolator and only like $\Gnr^{-1}$ for the symmetric circulator. The exact floor for the circulator holds for the ideal device $S=tP_N$, which has no reflection and no leakage. For garnets with a figure of merit of $50$ to $75$ degrees per decibel, the ideal isolator loses at least $0.03$ to $0.07$ dB, and the ideal circulator with three or four ports at least $0.7$ to $1.1$ dB. An ideal circulator with less than $0.5$ dB of loss would need a figure of merit above $99$ degrees per decibel for three ports and above $114$ for four ports. A circulator with some leakage can do better, but Remark~\ref{rem:leakage} shows that its loss still decays only like $\Gnr^{-1}$, and it gives the best constant. An ideal three-port circulator whose third port is closed with a matched reciprocal load is a two-port isolator, but it keeps the loss floor of the circulator.
+
+\paragraph{Heat transfer between bodies} In the near field of nonreciprocal bodies, Theorem~\ref{thm:rht} first extends the singular-value bound of Venkataram, Molesky, Jin, and Rodriguez~\cite{Molesky2020,Venkataram2020} to materials without reciprocity. Its material factor does not change with the magnetic field for a gas of free electrons, but it does for a semiconductor with a large background permittivity. Second, for two bodies in vacuum, the transfer from $1$ to $2$ differs from the transfer from $2$ to $1$ by no more than their exchange with the far field. When the gap $d$ closes and the near-field transfer grows like $d^{-2}$ at bounded far-field coupling, the relative difference vanishes at least like $d^2$. A third nonreciprocal body $C$ removes this obstruction, and then
+\[
+\big|\sqrt{\tau_{B\to A}}-\sqrt{\tau_{A\to B}}\big|\;\le\;\Gamma_{\NR,C}\,\sqrt{\tau_{C\to A}\,\tau_{C\to B}}
+\]
+for the transmissions $\tau$ between two reciprocal bodies $A$ and $B$.
+
+\paragraph{All wavelengths, torque, and helicity} For causal materials, Theorem~\ref{thm:broadband} bounds the violation of Kirchhoff's law integrated over all wavelengths. A slab on a mirror pays with its thickness, a compact body with its static polarizability. Theorem~\ref{thm:torque} treats the angular momentum that a rotationally symmetric body radiates, and the difference between the two helicities for bodies of any shape. A chiral body can radiate one helicity more strongly than the other without breaking reciprocity. The combination $(e_R-\alpha_R)-(e_L-\alpha_L)$ removes this effect, and it is at most $2\Dmax(\Gnr)$.
+
+\paragraph{Method} The first step is Lorentz's reciprocity identity: $S-S^T$ is an integral of the nonreciprocal part of the material tensors over the body. Pointwise, this integrand is at most $\Gnr$ times the geometric mean of the power densities that the two fields involved dissipate. The Cauchy--Schwarz inequality then gives
+\[
+\big|a^T(S-S^T)b\big|\;\le\;\Gnr\,\big(a^\dagger(I-S^\dagger S)a\big)^{1/2}\big(b^\dagger(I-S^\dagger S)b\big)^{1/2}
+\]
+for all incoming waves $a$ and $b$. Theorems~\ref{thm:master}, \ref{thm:kirchhoff}, and~\ref{thm:torque} follow from this inequality. Theorem~\ref{thm:broadband} combines Theorem~\ref{thm:kirchhoff} with known causal sum rules, and Theorem~\ref{thm:rht} rests on related operator inequalities. The numerical solutions in Section~\ref{sec:validation} illustrate the bounds and show how nearly they can be reached. No proof uses them.
+
+\paragraph{Scope} The media are local, linear, passive, and constant in time; devices with modulation in time~\cite{SounasAlu2017}, gain, or nonlinear response lie outside our hypotheses. ``Attained'' means attained by passive networks of resistors, transformers, and gyrators in Theorems~\ref{thm:master} and~\ref{thm:kirchhoff}, and in the limit of a vanishing radius in Theorem~\ref{thm:torque}; we do not claim that a given three-dimensional structure reaches the bounds exactly. The emissivity refers to a body and its surroundings at one common temperature. If the surroundings absorb and have another temperature, their emission has to be counted separately. The floors of order $\Gnr^{-1}$ are proved for symmetric circulators, whose ports are all equivalent; the exact formula~\eqref{eq:thm1_circ} also assumes that there is no reflection and no leakage.
+
+Section~\ref{sec:framework} fixes the setting. Sections~\ref{sec:thm1} to~\ref{sec:thm5} state the five theorems, Section~\ref{sec:validation} compares them with computations and with published measurements, and Section~\ref{sec:discussion} discusses consequences and open questions. The proofs stand in Appendix~\ref{app:proofs}. Appendix~\ref{app:setting} contains two technical points of the setting, and Appendix~\ref{app:sphere} the model of a sphere that is used in Section~\ref{sec:validation}.
+
+During the preparation and submission of this manuscript, we learned that Tamagnone et al.~\cite{Tamagnone2014}, Konabe~\cite{Konabe2026}, and Shah et al.~\cite{Shah2026} had also derived limits of this kind. Our results apply much more broadly: one number of the material limits isolators, circulators, and thermal emitters of every shape. Specifically, Tamagnone and coworkers prove the inequality
+\[
+\big||S_{21}|-|S_{12}|\big|\le\sqrt{\gamma_{\mathrm{NR}}}\,\sqrt{(1-|S_{21}|^2)(1-|S_{12}|^2)}
+\]
+for two-port devices with graphene or another conducting sheet, with $\gamma_{\mathrm{NR}}=(\mu_eB_0)^2$ for Drude electrons, and from it the limit~\eqref{eq:thm1_iso} for an ideal isolator. Their proof builds on that of Schaug-Pettersen and Tonning~\cite{SchaugPettersen1959} for guided networks, and they remark that it applies to every passive linear structure with a scattering matrix. Theorem~\ref{thm:master} contains this inequality. What it adds is the factorization of $S-S^T$ for three-dimensional bianisotropic bodies with any number of channels, also where the loss tensor is singular, and the floor for circulators. We know the paper of Konabe only from its abstract. It bounds the nonreciprocity of an ultra-thin film in vacuum, averaged over the hemisphere and integrated over frequency, by the quantum weight of the electronic ground state. Theorem~\ref{thm:kirchhoff} uses a different property of the material, its ratio of nonreciprocity to loss, and it holds in every channel, at every single frequency, and for every shape. Shah and coworkers show for enclosing configurations that the torque is at most $m_{\max}$ times the transferred heat, per frequency and up to units, where $m_{\max}$ is the largest azimuthal order that contributes. Their decomposition into azimuthal orders implies $|\tau_{z;m}|\le(m/\omega)\Phi_m$ for each pair $\pm m$ of thermal radiation into vacuum, and Theorem~\ref{thm:torque} sharpens this by the factor $\Gnr/\sqrt{1+\Gnr^2}$ for materials with loss.
+
+\section{Setting and the Material Invariant}\label{sec:framework}
+
+We work strictly in SI units ($\varepsilon_0, \mu_0$, $c = (\varepsilon_0\mu_0)^{-1/2}$, $Z_0 = \sqrt{\mu_0/\varepsilon_0}$, $k_0=\omega/c$) with harmonic time dependence $e^{-i\omega t}$ ($\omega > 0$).
+
+\begin{definition}[Passive bianisotropic medium]\label{def:medium}
+Let $\Omega \subset B_R \subset \mathbb{R}^3$ be a bounded measurable scatterer enclosed in a bounded Lipschitz domain $B_R$ (a far-field sphere of radius $R$ for open 3D scattering, or a bounded cavity terminated by $M$ reciprocal waveguide/radiation ports on $\partial B_R$). A linear time-invariant (LTI) local bianisotropic medium at angular frequency $\omega > 0$ obeys $(\mathbf{D},\mathbf{B})^T = \mathcal{M}(\mathbf{r},\omega)(\mathbf{E},\mathbf{H})^T$ with bounded constitutive tensor
+\begin{equation}\label{eq:constitutive}
+\mathcal{M}(\mathbf{r},\omega) =
+\begin{pmatrix}
+\varepsilon(\mathbf{r},\omega) & \xi(\mathbf{r},\omega) \\
+\zeta(\mathbf{r},\omega) & \mu(\mathbf{r},\omega)
+\end{pmatrix}
+\in L^\infty(B_R; \mathbb{C}^{6\times 6}),
+\end{equation}
+where $[\varepsilon]=\mathrm{F\,m^{-1}}$, $[\mu]=\mathrm{H\,m^{-1}}$, and $[\xi]=[\zeta]=\mathrm{s\,m^{-1}}$. Define the Hermitian dissipative part $\ImH\mathcal{M} := (\mathcal{M} - \mathcal{M}^\dagger)/(2i)$. The medium is \emph{passive} at $\omega$ if $\ImH\mathcal{M}(\mathbf{r},\omega) \succeq 0$ for a.e.\ $\mathbf{r}\in B_R$. With $J_6 := \operatorname{diag}(I_3, -I_3)$, the local \emph{nonreciprocity tensor} is
+\begin{equation}\label{eq:nonrec_tensor}
+\mathcal{N}(\mathbf{r},\omega) := J_6\mathcal{M}(\mathbf{r},\omega) - \mathcal{M}(\mathbf{r},\omega)^T J_6
+= \begin{pmatrix}
+\varepsilon - \varepsilon^T & \xi + \zeta^T \\
+-(\zeta + \xi^T) & -(\mu - \mu^T)
+\end{pmatrix}.
+\end{equation}
+A medium is Lorentz-reciprocal at $\mathbf{r}$ if and only if $\mathcal{N}(\mathbf{r},\omega)=0$~\cite{Kong1972}. Let $\Omega_{\NR} := \{\mathbf{r}\in B_R : \mathcal{N}(\mathbf{r},\omega)\neq 0\}$ denote the measurable nonreciprocal support; the complement $B_R \setminus \Omega_{\NR}$ may contain arbitrary passive reciprocal dielectrics, metals, cavities, waveguides, or photonic crystals. (Any ideal perfect-electric-conductor (PEC) mirrors or scatterer cores are excluded from the Maxwell volume $B_R$ and modeled via the homogeneous boundary condition $\hat{\mathbf{n}}\times\mathbf{E}=0$ on $\partial\Omega_{\mathrm{PEC}}$, where both Poynting and Lorentz boundary fluxes vanish identically.) The \emph{transposed (adjoint-reciprocal) medium} is $\widetilde{\mathcal{M}} := J_6\mathcal{M}^T J_6$, which preserves passivity ($\ImH\widetilde{\mathcal{M}} = J_6(\ImH\mathcal{M})^T J_6 \succeq 0$) and reverses nonreciprocity ($\mathcal{N}(\widetilde{\mathcal{M}}) = -\mathcal{N}(\mathcal{M})$).
+\end{definition}
+
+The matrix $\ImH\mathcal{M}$ is often singular. Realistic magneto-optical scatterers combine lossy gyrotropic permittivity ($\ImH\varepsilon \succ 0$) with lossless reciprocal permeability ($\mu = \mu_0 I_3$, $\ImH\mu = 0$) and vanishing magnetoelectric couplings ($\xi=\zeta=0$). To avoid inverting a singular matrix, we define the invariant by an inequality.
+
+\begin{definition}[Material invariant $\Gnr(\omega)$]\label{def:gamma}
+For a.e.\ $\mathbf{r}\in\Omega_{\NR}$, define $\Gnr(\mathbf{r},\omega) \in [0,\infty]$ by the variational infimum
+\begin{multline}\label{eq:gamma_var}
+\Gnr(\mathbf{r},\omega) := \inf\Big\{\gamma \ge 0 \;:\; \big|\psi_1^T \mathcal{N}(\mathbf{r},\omega)\psi_2\big| \le 2\gamma\,\big(\psi_1^\dagger(\ImH\mathcal{M})\psi_1\big)^{1/2}\big(\psi_2^\dagger(\ImH\mathcal{M})\psi_2\big)^{1/2} \\
+\forall\,\psi_1,\psi_2\in\mathbb{C}^6\Big\},
+\end{multline}
+and set $\Gnr(\omega) := \esssup_{\mathbf{r}\in\Omega_{\NR}} \Gnr(\mathbf{r},\omega)$ (with $\Gnr(\omega) := 0$ when $|\Omega_{\NR}|=0$).
+\end{definition}
+
+We have $\Gnr(\mathbf{r},\omega) < \infty$ if and only if $\ker(\ImH\mathcal{M}) \subseteq \ker(\mathcal{N})$---that is, all columns of $\mathcal{N}$ (including any magnetoelectric cross-couplings $\xi+\zeta^T$) vanish on lossless field directions (automatic, e.g., when $\xi=\zeta=0$, $\mu=\mu_0 I_3$, and $\ImH\varepsilon \succ 0$). 
+When $\Gnr$ is finite, we use impedance-normalized constitutive units $\mathcal{S}_0\mathcal{M}\mathcal{S}_0$ ($\mathcal{S}_0 := \operatorname{diag}(\varepsilon_0^{-1/2}I_3,\mu_0^{-1/2}I_3)$, which renders $(\ImH\mathcal{M})^+$ dimensionally homogeneous even when singular nullspaces mix $\mathbf{E}$ and $\mathbf{H}$ while leaving the variational scalar~\eqref{eq:gamma_var} identically unchanged). Then the Moore--Penrose pseudoinverse $(\ImH\mathcal{M})^+$ gives the explicit operator-norm representation
+\begin{equation}\label{eq:gamma_mp}
+\Gnr(\mathbf{r},\omega) = \frac{1}{2}\Big\|\big((\ImH\mathcal{M}^T)^+\big)^{1/2}\,\mathcal{N}(\mathbf{r},\omega)\,\big((\ImH\mathcal{M})^+\big)^{1/2}\Big\|_{\op},
+\end{equation}
+which is invariant under transposition ($\Gnr(\widetilde{\mathcal{M}}) = \Gnr(\mathcal{M})$; see Appendix~\ref{app:transpose}), invariant under arbitrary spatial rescaling, and vanishes identically for all reciprocal chiral/bi-isotropic media ($\xi = -\zeta^T$). 
+
+For purely electric uniaxial gyrotropic media ($\xi=\zeta=0$, $\mu=\mu^T$, $\varepsilon = U\operatorname{diag}(\varepsilon_+,\varepsilon_-,\varepsilon_\parallel)U^\dagger$ with circular basis $U = \frac{1}{\sqrt{2}}\begin{psmallmatrix}1&1&0\\-i&i&0\\0&0&\sqrt{2}\end{psmallmatrix}$ so $\varepsilon_{xx}=\varepsilon_{yy}=\frac{\varepsilon_++\varepsilon_-}{2}$, $\varepsilon_{xy}=-\varepsilon_{yx}=i\varepsilon_a$, $\varepsilon_a = \frac{\varepsilon_+-\varepsilon_-}{2}$, with transverse passivity $\operatorname{Im}\varepsilon_\pm > 0 \iff \operatorname{Im}\varepsilon_{xx} > |\operatorname{Im}\varepsilon_a|$ and independent longitudinal passivity $\operatorname{Im}\varepsilon_\parallel \ge 0$), Eq.~\eqref{eq:gamma_mp} reduces identically to
+\begin{equation}\label{eq:gamma_gyro}
+\Gnr(\mathbf{r},\omega) = \frac{|\varepsilon_+ - \varepsilon_-|}{2\sqrt{\operatorname{Im}(\varepsilon_+)\operatorname{Im}(\varepsilon_-)}} = \frac{|\varepsilon_a|}{\sqrt{(\operatorname{Im}\varepsilon_{xx})^2 - (\operatorname{Im}\varepsilon_a)^2}}.
+\end{equation}
+
+\paragraph{Scattering operator and channels}
+Let $\mathcal{H}$ be the separable complex Hilbert space of power-normalized propagating incoming channels supported in lossless reciprocal asymptotic leads or free-space exterior regions on $\partial B_R$ (away from waveguide cutoffs or grazing anomalies): $\mathcal{H} = \mathbb{C}^M$ for $M$ finite waveguide/radiation ports, or $\mathcal{H} = \ell^2$ of power-normalized vector spherical waves in open 3D space. For laterally periodic slabs, $\mathcal{H}$ consists of the channels with the Bloch wavevectors $\mathbf{k}_\parallel$ and $-\mathbf{k}_\parallel$; Appendix~\ref{app:periodic} gives the details and shows that the bounds hold unchanged.
+
+Assume that for every $a\in\mathcal{H}$, the time-harmonic Maxwell system
+\begin{equation}\label{eq:maxwell}
+\nabla\times\mathbf{E} = i\omega(\zeta\mathbf{E}+\mu\mathbf{H}), \qquad \nabla\times\mathbf{H} = -i\omega(\varepsilon\mathbf{E}+\xi\mathbf{H})
+\end{equation}
+admits a unique weak solution $(\mathbf{E}_a,\mathbf{H}_a) \in H(\mathrm{curl};B_R)\times H(\mathrm{curl};B_R)$ for both $\mathcal{M}$ and its transposed partner $\widetilde{\mathcal{M}}$ satisfying the Silver--M\"uller, Bloch--Floquet, or outgoing waveguide radiation condition, defining bounded linear scattering operators $S(\omega), \widetilde{S}(\omega):\mathcal{H}\to\mathcal{H}$. We adopt RMS phasors in the standard time-reversal-paired channel basis in the lossless asymptotic leads~\cite{Asadchy2020,GuoFan2022} in which incoming modes satisfy power orthonormality $\frac12\int_{\partial B_R}(\mathbf{E}_m^{\mathrm{in}}\times\mathbf{H}_n^{\mathrm{in}*}+\mathbf{E}_n^{\mathrm{in}*}\times\mathbf{H}_m^{\mathrm{in}})\cdot(-\hat{\mathbf{n}})\,dS = \delta_{mn}$ (with vanishing incoming--incoming Lorentz Wronskian $\int_{\partial B_R}(\mathbf{E}_m^{\mathrm{in}}\times\mathbf{H}_n^{\mathrm{in}}-\mathbf{E}_n^{\mathrm{in}}\times\mathbf{H}_m^{\mathrm{in}})\cdot\hat{\mathbf{n}}\,dS = 0$) and outgoing mode $m$ is the time-reversed partner $(\mathbf{E}_m^{\mathrm{out}},\mathbf{H}_m^{\mathrm{out}}) = (\mathbf{E}_m^{\mathrm{in}*},-\mathbf{H}_m^{\mathrm{in}*})$. With $\Psi_a := (\mathbf{E}_a,\mathbf{H}_a)^T$:
+\begin{itemize}
+\item Poynting energy conservation reads $a^\dagger(I - S^\dagger S)a = \omega\int_{B_R}\Psi_a^\dagger(\ImH\mathcal{M})\Psi_a\,d^3\mathbf{r} \ge 0$, so $S$ is a contraction ($I - S^\dagger S \succeq 0$);
+\item Lorentz reciprocity boundary flux reads $\oint_{\partial B_R}(\mathbf{E}_a\times\mathbf{H}_b - \mathbf{E}_b\times\mathbf{H}_a)\cdot\hat{\mathbf{n}}\,dS = 2\,a^T(S - S^T)b$, and $S(\widetilde{\mathcal{M}}) = S(\mathcal{M})^T$;
+\item For any unit channel state $\xi\in\mathcal{H}$ ($\|\xi\|=1$; not to be confused with the material tensor $\xi$ in~\eqref{eq:constitutive}), the directional/polarization \emph{absorptivity} of the scattering assembly is $\alpha(\xi) := 1 - \|S\xi\|^2 = \xi^\dagger(I - S^\dagger S)\xi \in [0,1]$, and for an isothermal composite assembly at uniform temperature $T$, generalized/modal and adjoint Kirchhoff's laws~\cite{ZhuFan2014,Miller2017,GuoFan2022} give the \emph{emissivity} into its time-reversed outgoing partner as $e(\xi) := \alpha_{\widetilde{\mathcal{M}}}(\xi) = 1 - \|S^T\xi\|^2 = (\xi^*)^\dagger(I - SS^\dagger)\xi^* \in [0,1]$ (for a real basis vector $e_j$, $\alpha_j = (I-S^\dagger S)_{jj}$ and $e_j = (I-SS^\dagger)_{jj}$).
+\end{itemize}
+
+\section{Theorem 1: Factorization, Isolators, and Circulators}\label{sec:thm1}
+
+\begin{theorem}[Factorization of $S-S^T$, material invariants, isolators and circulators]\label{thm:master}
+Let $\Omega \subset B_R \subset \mathbb{R}^3$ be a bounded measurable passive LTI bianisotropic scatterer with $\mathcal{M}\in L^\infty(B_R;\mathbb{C}^{6\times 6})$, $\ImH\mathcal{M}\succeq 0$ a.e.\ on $B_R$, embedded in an arbitrary passive reciprocal environment ($\mathcal{N}=0$ a.e.\ on $B_R\setminus\Omega_{\NR}$), with finite $\Gnr(\omega) < \infty$ and unique weak $H(\mathrm{curl};B_R)$ scattering operators $S(\omega), \widetilde{S}(\omega):\mathcal{H}\to\mathcal{H}$ for both $\mathcal{M}$ and $\widetilde{\mathcal{M}}$. Then:
+\begin{enumerate}
+\item \textbf{(Bilinear bounds and operator factorization).} For all $a, b\in\mathcal{H}$,
+\begin{align}
+\big|a^T\big(S(\omega) - S(\omega)^T\big)b\big| &\le \Gnr(\omega)\,\big(a^\dagger(I - S^\dagger S)a\big)^{1/2}\big(b^\dagger(I - S^\dagger S)b\big)^{1/2}, \label{eq:thm1a}\\
+\big|a^T\big(S(\omega) - S(\omega)^T\big)b\big| &\le \Gnr(\omega)\,\big(a^\dagger(I - S S^\dagger)^T a\big)^{1/2}\big(b^\dagger(I - S S^\dagger)^T b\big)^{1/2}. \label{eq:thm1b}
+\end{align}
+Equivalently, there exist bounded linear contractions $\widehat{K}_A, \widehat{K}_E:\mathcal{H}\to\mathcal{H}$ ($\|\widehat{K}_A\|_{\op}\le 1$, $\|\widehat{K}_E\|_{\op}\le 1$) such that
+\begin{equation}\label{eq:thm1c}
+S - S^T = i\,\Gnr(\omega)\,\big((I - S^\dagger S)^T\big)^{1/2}\widehat{K}_A(I - S^\dagger S)^{1/2}
+= i\,\Gnr(\omega)\,(I - SS^\dagger)^{1/2}\widehat{K}_E\big((I - SS^\dagger)^T\big)^{1/2}.
+\end{equation}
+In particular, $\ker(I - S^\dagger S) \subseteq \ker(S - S^T)$: any lossless channel ($\alpha(\xi)=0$) is strictly reciprocal ($S\xi = S^T\xi$).
+
+\item \textbf{(Exact material invariants).}
+\begin{itemize}
+\item \emph{Magnetized Drude semiconductors and plasmas:} For circular permittivity eigenvalues $\varepsilon_\pm(\omega)/\varepsilon_0 = \varepsilon_\infty - \omega_p^2/[\omega(\omega\pm\omega_c + i\gamma)]$ with arbitrary lossless real background $\varepsilon_\infty \ge 1$, plasma frequency $\omega_p > 0$, scattering rate $\gamma > 0$, and cyclotron frequency $\omega_c = e B_0 / m^*$ (elementary charge $e$, magnetic field $B_0$, effective mass $m^*$, mobility $\mu_e=e/(m^*\gamma)$),
+\begin{equation}\label{eq:thm1_drude}
+\Gnr^{\mathrm{Drude}}(\omega) = \frac{|\omega_c|}{\gamma} = \mu_e |B_0| \qquad \forall\,\omega > 0,
+\end{equation}
+identically independent of $\omega$, $\omega_p$, carrier density, and $\varepsilon_\infty$.
+\item \emph{Nondichroic magneto-optical garnets:} For $\varepsilon_\pm = \varepsilon_0(\varepsilon_r \pm g + i\varepsilon'')$ with $\varepsilon_r,\varepsilon'' > 0$, \emph{real} gyrotropy $g \in \mathbb{R}$, and $|g|,\varepsilon'' \ll \varepsilon_r$, the conventional magneto-optical figure of merit $|\mathrm{FoM}| := |\theta_F|[\mathrm{deg/m}]/\alpha_{\mathrm{loss}}[\mathrm{dB/m}]$ (Faraday rotation and power attenuation per length) satisfies
+\begin{equation}\label{eq:thm1_garnet}
+|\mathrm{FoM}|\,[\mathrm{deg/dB}] = \frac{9\ln 10}{\pi}\,\Gnr + O\!\left(\frac{g^2+(\varepsilon'')^2}{\varepsilon_r^2}\Gnr\right) \approx 6.59642\,\Gnr.
+\end{equation}
+\end{itemize}
+
+\item \textbf{(Isolators and circulators).} For passive-network attainment below, any \emph{real} strictly passive $N$-port impedance matrix $Z \in \mathbb{R}^{N\times N}$ ($\ReH Z = \frac{1}{2}(Z+Z^T) \succ 0$; $Z$ is normalized to the port impedance, so that $S=(Z-I_N)(Z+I_N)^{-1}$) is assigned the network nonreciprocity invariant $\Gamma_{\mathrm{net}}(Z) := \frac{1}{2}\|(\ReH Z)^{-1/2}(Z - Z^T)(\ReH Z)^{-1/2}\|_{\op}$ and realized by passive reciprocal multiport transformers, unit resistors, and ideal gyrators of gyration resistance $\le \Gamma_{\mathrm{net}}(Z)$ (general complex passive impedance matrices additionally require lossless reciprocal inductors and capacitors~\cite{Carlin1955}, whereas all extremizing networks in Theorems~\ref{thm:master} and~\ref{thm:kirchhoff} are strictly real).
+\begin{itemize}
+\item \emph{Two-port absorptive isolator:} For any two ports $1,2$ of a multiport scatterer,
+\begin{equation}\label{eq:thm1_2port}
+|S_{21} - S_{12}| \le \Gnr(\omega)\sqrt{\alpha_1\alpha_2} \le \Gnr(\omega)\sqrt{(1-|S_{21}|^2)(1-|S_{12}|^2)}.
+\end{equation}
+An ideal isolator ($S_{12}=0$) obeys the $O(\Gnr^{-2})$ insertion-loss floor
+\begin{equation}\label{eq:thm1_iso}
+|S_{21}|^2 \le \frac{\Gnr^2}{1+\Gnr^2}, \qquad 1 - |S_{21}|^2 \ge \frac{1}{1+\Gnr^2}.
+\end{equation}
+At the passive network level, Eq.~\eqref{eq:thm1_iso} is \emph{attained with exact equality} (with $S_{11}=S_{22}=S_{12}=0$) for every $\Gnr > 0$ by embedding a single passive gyrotropic 2-port element $Z_g = I_2 + \Gnr J_2$ ($J_2 = \begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$, $\Gamma_{\mathrm{net}}(Z_g)=\Gnr$) in a lossless reciprocal $45^\circ$ hybrid $Q = \frac{1}{\sqrt{2}}\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$ and ideal transformer $D = \operatorname{diag}((1+t)^{-1/2},(1-t)^{-1/2})$ with $t = \Gnr/\sqrt{1+\Gnr^2}$.
+\item \emph{$N$-port symmetric circulator and reciprocal-load-terminated symmetric 3-port circulator:} For any $N\ge 3$ and any ideal $N$-port symmetric circulator, matched and perfectly isolating, $S = t P_N$ ($(P_N)_{i+1,i}=1$ with indices modulo $N$, all other entries $0$, $|t|\le 1$), $|t| = 0$ if $\Gnr = 0$, and for $\Gnr > 0$,
+\begin{equation}\label{eq:thm1_circ}
+|t| \le \frac{\sqrt{4\Gnr^2 + c_N^2} - c_N}{2\Gnr}, \qquad c_N := \|P_N - P_N^T\|_{\op} = 2\max_{1\le k\le N}\left|\sin\!\left(\frac{2\pi k}{N}\right)\right|,
+\end{equation}
+yielding the exact finite-$\Gnr$ fractional insertion-loss floor $1 - |t|^2 \ge c_N(\sqrt{4\Gnr^2+c_N^2}-c_N)/(2\Gnr^2) = c_N/\Gnr - c_N^2/(2\Gnr^2) + O(\Gnr^{-3})$, where $c_3 = \sqrt{3}$, $c_4 = 2$, $c_5 = 2\sin(2\pi/5)\approx 1.90211$, $c_6 = \sqrt{3}$, and $c_N = 2$ whenever $4\mid N$. At the passive network level, Eq.~\eqref{eq:thm1_circ} is \emph{attained with exact equality} for every $N \ge 3$ and every $\Gnr > 0$ by the real passive impedance network $Z = (I_N + tP_N)(I_N - tP_N)^{-1}$, where $t>0$ is the right-hand side of the first formula in~\eqref{eq:thm1_circ}, with $\Gamma_{\mathrm{net}}(Z) = \Gnr$. Moreover, terminating port $3$ of a \emph{symmetric} 3-port circulator $S = t P_3$ with any passive \emph{reciprocal} matched load introduces no reflection at port $3$ and leaves the resulting 2-port forward transmission at $S_{21}^{\mathrm{2port}} = t$, so its forward insertion loss obeys the $O(\Gnr^{-1})$ floor~\eqref{eq:thm1_circ} with $c_3 = \sqrt{3}$ and not only the $O(\Gnr^{-2})$ floor.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm1}.
+
+\begin{remark}[Symmetric circulators with leakage]\label{rem:leakage}
+The floor~\eqref{eq:thm1_circ} is for $S=tP_N$, that is, for a circulator without reflection and with perfect isolation. A circulator with equivalent ports that leaks a little can lose less. Let $S=\sum_{j=0}^{N-1}s_jP_N^j$ be any scattering matrix with cyclic symmetry, so that $s_1$ is its forward transmission. Then, for fixed $N\ge3$ and $\Gnr\to\infty$,
+\begin{equation}\label{eq:leak}
+1-|s_1|^2\;\ge\;\frac{\bar c_N}{\Gnr}\,\big(1-O(\Gnr^{-1/2})\big),\qquad \bar c_N:=\frac2N\sum_{k=1}^{N}\Big|\sin\frac{2\pi k}{N}\Big|,
+\end{equation}
+with $\bar c_3=2/\sqrt3\approx1.15$ and $\bar c_4=1$, and passive networks approach this constant. So leakage lowers the constant from $c_N$ to at best $\bar c_N$, but the loss still decays only like $\Gnr^{-1}$. The networks that approach it have the eigenvalues $t_ke^{2\pi ik/N}$ with
+\[
+t_k:=\frac{\sqrt{\Gnr^2+\sin^2(2\pi k/N)}-|\sin(2\pi k/N)|}{\Gnr}.
+\]
+For three ports and $\Gnr=15.04$ such a network loses $0.33$ dB at an isolation of $35$ dB, where the floor for $S=tP_3$ is $0.50$ dB. For four ports and $\Gnr=8.13$ it loses $0.52$ dB at an isolation of $25$ dB, where the floor for $S=tP_4$ is $1.07$ dB.
+\end{remark}
+
+
+\section{Theorem 2: The Ceiling for Violations of Kirchhoff's Law}\label{sec:thm2}
+
+\begin{theorem}[Ceiling for violations of Kirchhoff's law]\label{thm:kirchhoff}
+Under the hypotheses of Theorem~\ref{thm:master} for an isothermal composite scattering assembly, let $\xi\in\mathcal{H}$ be any unit channel state ($\|\xi\|=1$) with absorptivity $\alpha(\xi) = 1 - \|S\xi\|^2 \in [0,1]$ and time-reversed partner emissivity $e(\xi) = 1 - \|S^\dagger\xi^*\|^2 \in [0,1]$. Then:
+\begin{enumerate}
+\item \textbf{(Hyperbolic distance).}
+\begin{equation}\label{eq:thm2a}
+\big|\sqrt{1 - \alpha(\xi)} - \sqrt{1 - e(\xi)}\big| \le \Gnr(\omega)\,\sqrt{\alpha(\xi)\,e(\xi)}.
+\end{equation}
+Whenever $\alpha(\xi),e(\xi)>0$, Eq.~\eqref{eq:thm2a} is equivalent to the hyperbolic bound $|\arsech\sqrt{\alpha(\xi)} - \arsech\sqrt{e(\xi)}| \le \arsinh(\Gnr(\omega))$, and if either $\alpha(\xi)=0$ or $e(\xi)=0$, then $\alpha(\xi)=e(\xi)=0$.
+
+\item \textbf{(Sharp ceiling for the difference).}
+\begin{equation}\label{eq:thm2b}
+\big|e(\xi) - \alpha(\xi)\big| \le \Dmax\big(\Gnr(\omega)\big) := \Gnr(1+p_*)\sqrt{p_*}
+= \max_{b\ge 0}\Big[\sech^2(b) - \sech^2\!\big(b + \arsinh\Gnr\big)\Big] < 1,
+\end{equation}
+where $p_*(0) := 1/3$ (so $\Dmax(0) = 0$) and for $\Gnr > 0$,
+\begin{equation}\label{eq:thm2_pstar}
+p_*(\Gnr) := \frac{\sqrt{(\Gnr^2+1)(\Gnr^2+9)} - (\Gnr^2+3)}{2\Gnr^2} = \frac{2}{\sqrt{(\Gnr^2+1)(\Gnr^2+9)} + \Gnr^2 + 3} \in \Big(0,\frac{1}{3}\Big).
+\end{equation}
+In particular, $\Dmax(1) = \sqrt{10\sqrt{5}-22} \approx 0.60056621$, with exact asymptotics
+\begin{equation}\label{eq:thm2_asymp}
+\Dmax(\Gamma) = \frac{4}{3\sqrt{3}}\Gamma - \frac{4}{9\sqrt{3}}\Gamma^3 + O(\Gamma^5)\;\;(\Gamma\to 0),
+\qquad
+\Dmax(\Gamma) = 1 - \frac{1}{\Gamma^2} + O(\Gamma^{-4})\;\;(\Gamma\to\infty).
+\end{equation}
+For every $\Gnr > 0$, equality $|e_1-\alpha_1| = \Dmax(\Gnr)$ is attained at the passive network level by the 2-port scattering matrix $S = \begin{psmallmatrix}0&y_*\\x_*&0\end{psmallmatrix}$ on the extremizer ellipse $x_*^2+x_*y_*+y_*^2=1$ ($x_*y_*=p_*$, $0<y_*<x_*<1$), realized by embedding $Z_g = I_2 + \Gnr J_2$ in a lossless reciprocal $45^\circ$ hybrid and ideal transformer.
+
+\item \textbf{(Ceiling for the relative difference).} For every unit state $\xi$, also when $\alpha(\xi)=e(\xi)=0$,
+\begin{equation}\label{eq:thm2c}
+\big|e(\xi) - \alpha(\xi)\big| \le \frac{\Gnr(\omega)}{\sqrt{1 + \Gnr(\omega)^2}}\,\big(e(\xi) + \alpha(\xi)\big).
+\end{equation}
+Whenever $\alpha(\xi)+e(\xi)>0$, equivalently
+\begin{equation}\label{eq:thm2d}
+\frac{|e(\xi)-\alpha(\xi)|}{e(\xi)+\alpha(\xi)} \le \frac{\Gnr(\omega)}{\sqrt{1+\Gnr(\omega)^2}} < 1
+\;\Longleftrightarrow\;
+\big(\sqrt{1+\Gnr^2}-\Gnr\big)^2 \le \frac{e(\xi)}{\alpha(\xi)} \le \big(\sqrt{1+\Gnr^2}+\Gnr\big)^2.
+\end{equation}
+
+\item \textbf{(Small bodies in linearly and circularly polarized light).} Let $\Omega\subset\mathbb{R}^3$ be an electrically small purely electric gyrotropic body of volume $V$ and circumscribing radius $R$ ($k_0 R\ll 1$, with fixed bounded strictly passive susceptibility $\chi$ away from lossless quasistatic plasmonic singularities as $R\to 0$) in vacuum. For an incident plane wave of polarization $\hat{\mathbf{e}}$, let $\sigma_{\mathrm{abs}}$ be the absorption cross section, $\sigma_{\mathrm{em}}$ that of the transposed medium, $\sigma^{(1)}$ their leading parts, and $\boldsymbol{\alpha}_e^{\mathrm{SI}}$ the quasistatic electric polarizability tensor. At leading $O(k_0 V)$ quasistatic electric-dipole order, linear polarization ($\hat{\mathbf{e}}\in\mathbb{R}^3$) has identically zero Kirchhoff cross-section violation ($\sigma_{\mathrm{em}}^{(1)}-\sigma_{\mathrm{abs}}^{(1)} = 0$), with nonzero violation entering only at higher order via multipole/electric--magnetic retardation $O(k_0^2 R V)$ or anisotropic dipole radiation reaction $O(k_0^4 V^2)$. By contrast, circular polarization $\hat{\mathbf{e}}_\pm = (\hat{\mathbf{u}}\pm i\hat{\mathbf{v}})/\sqrt{2}$ (with orthonormal real transverse vectors $\hat{\mathbf{u}},\hat{\mathbf{v}}\in\mathbb{R}^3$) can produce leading $O(k_0 V)$ Kirchhoff cross-section violation $\sigma_{\mathrm{em}}^{(1)}-\sigma_{\mathrm{abs}}^{(1)} = \mp\frac{\omega}{c\varepsilon_0}\operatorname{Re}\big[(\boldsymbol{\alpha}_e^{\mathrm{SI}} - (\boldsymbol{\alpha}_e^{\mathrm{SI}})^T)_{uv}\big]$, and for suitably detuned passive media (realized explicitly by the Fr\"ohlich-detuned Rayleigh magnetized Drude sphere in Theorem~\ref{thm:torque}(1)) asymptotically attains equality in Eq.~\eqref{eq:thm2d} as $k_0 R\to 0$. (Arbitrary circularly illuminated small gyrotropic bodies need not attain equality; for instance, on a magnetized Drude sphere at the frequency $\omega=\omega_p/\sqrt{\varepsilon_\infty+2}$, both circular absorption cross sections are positive yet the limiting relative contrast vanishes identically even as $k_0 R\to 0$.)
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm2}.
+
+
+
+\section{Theorem 3: Near-Field Heat Transfer between Nonreciprocal Bodies}\label{sec:thm3}
+
+Consider passive LTI 3D bodies occupying bounded measurable regions $\Omega_1,\dots,\Omega_K \subset \mathbb{R}^3$ in vacuum (reservoir $0$) with positive pairwise clearance $\operatorname{dist}(\Omega_i,\Omega_j) > 0$ ($i\neq j$) at frequency $\omega > 0$, with electric susceptibility $\chi_j := \varepsilon_j/\varepsilon_0 - I_3 \in L^\infty(\Omega_j;\mathbb{C}^{3\times 3})$ obeying strict local passivity $V_j := \ImH\chi_j \succeq c_0 I_3 > 0$ a.e.\ on $\Omega_j$ ($\mu = \mu_0 I_3$, $\xi=\zeta=0$). Let $G_0$ be the $k_0^2$-normalized symmetric outgoing vacuum dyadic electric Green's operator (with standard principal-value and depolarization-delta regularization) restricted to $\mathcal{V} := \bigoplus_{j=1}^K L^2(\Omega_j;\mathbb{C}^3)$, so $G_0 = G_0^T$, $\ImH G_0 \succeq 0$, and every off-diagonal block $G_{0,ij}$ ($i\neq j$) is Hilbert--Schmidt (compact with square-summable singular values). Define the bounded interacting Green's operator $G := (I - G_0\chi)^{-1}G_0 = \chi^{-1}(\chi^{-1} - G_0)^{-1}G_0$ on $\mathcal{V}$ (with $\chi := \bigoplus_j \chi_j$, since $I - G_0\chi = (\chi^{-1} - G_0)\chi$; strict passivity $V_j \succeq c_0 I_3 > 0$ implies $\ImH(-\chi^{-1} + G_0) = W + \ImH G_0 \succeq c_1 I > 0$ with $W := \ImH(-\chi^{-1})$, so both $\|(\chi^{-1}-G_0)x\| \ge c_1\|x\|$ and the identical adjoint lower bound $\|(\chi^{-1}-G_0)^\dagger x\| \ge c_1\|x\|$ hold for all $x\in\mathcal{V}$, guaranteeing injectivity, closed range, surjectivity, and hence bounded invertibility of $\chi^{-1}-G_0$ and $I - G_0\chi$), and let $\tau_{i\to j}(\omega) := 4\Tr(V_j G_{ji} V_i G_{ji}^\dagger) \ge 0$ ($i\neq j$) be the finite nonreciprocal many-body Rytov--Landauer spectral transmission~\cite{Kruger2012,ZhuGuoFan2018} (with $\tau_{i\to 0}, \tau_{0\to i}$ the far-field vacuum couplings).
+
+\begin{theorem}[Heat transfer between two and three nonreciprocal bodies]\label{thm:rht}
+Under the hypotheses above:
+\begin{enumerate}
+\item \textbf{(Singular-value bound without reciprocity).} For two arbitrary 3D nonreciprocal bodies $\Omega_1,\Omega_2$ separated by a plane with $\operatorname{dist}(\Omega_1,\Omega_2) > 0$, define the nonreciprocal material figure of merit
+\begin{equation}\label{eq:thm3_zeta}
+\zeta_{\mathrm{mat}}(\chi_j) := \esssup_{\mathbf{r}\in\Omega_j}\big\|\big(\ImH(-\chi_j^{-1})\big)^{-1}\big\|_{\op} = \esssup_{\mathbf{r}\in\Omega_j}\big\|\chi_j(\ImH\chi_j)^{-1}\chi_j^\dagger\big\|_{\op},
+\end{equation}
+and let $\{g_n\}_{n\ge 1}$ be the singular values of the compact Hilbert--Schmidt off-diagonal vacuum Green's operator $G_{0,12}: L^2(\Omega_2;\mathbb{C}^3)\to L^2(\Omega_1;\mathbb{C}^3)$ (for arbitrary shapes $\Omega_1\subset\widetilde{\Omega}_1$, $\Omega_2\subset\widetilde{\Omega}_2$ inside fixed separated bounding domains, monotonicity of singular values under orthogonal projection replaces $g_n$ by the shape-independent bounding-domain singular values $\tilde{g}_n \ge g_n$ of $G_{0,\widetilde{\Omega}_1\widetilde{\Omega}_2}$). Then both directional transmissions obey the singular-value ceiling of Venkataram, Molesky, Jin, and Rodriguez without Lorentz reciprocity:
+\begin{equation}\label{eq:thm3_vmr}
+\max\!\big(\tau_{1\to 2}(\omega),\,\tau_{2\to 1}(\omega)\big) \le \sum_{n=1}^\infty
+\begin{cases}
+1, & \zeta_{\mathrm{mat}}(\chi_1)\zeta_{\mathrm{mat}}(\chi_2)g_n^2 \ge 1,\\[4pt]
+\dfrac{4\,\zeta_{\mathrm{mat}}(\chi_1)\zeta_{\mathrm{mat}}(\chi_2)g_n^2}{\big(1 + \zeta_{\mathrm{mat}}(\chi_1)\zeta_{\mathrm{mat}}(\chi_2)g_n^2\big)^2}, & \zeta_{\mathrm{mat}}(\chi_1)\zeta_{\mathrm{mat}}(\chi_2)g_n^2 < 1.
+\end{cases}
+\end{equation}
+For a magnetized Drude medium $\varepsilon_\pm/\varepsilon_0 = \varepsilon_\infty - \frac{\omega_p^2}{\omega(\omega\pm\omega_c+i\gamma)}$ and longitudinal $\varepsilon_\parallel/\varepsilon_0 = \varepsilon_\infty - \frac{\omega_p^2}{\omega(\omega+i\gamma)}$ ($\varepsilon_\infty \ge 1$), the circular eigenvalues of $\chi(\ImH\chi)^{-1}\chi^\dagger$ are given \emph{exactly} by
+\begin{equation}\label{eq:thm3_drude}
+\zeta_\pm(\omega,\omega_c) = \frac{\omega_p^2}{\omega\gamma}\left[\left(1 - \frac{(\varepsilon_\infty-1)\,\omega(\omega\pm\omega_c)}{\omega_p^2}\right)^2 + \left(\frac{(\varepsilon_\infty-1)\,\omega\gamma}{\omega_p^2}\right)^2\right],
+\end{equation}
+while the longitudinal eigenvalue satisfies $\zeta_\parallel(\omega) = \zeta_\pm(\omega,0) \le \max(\zeta_+,\zeta_-)$ by convexity in $\pm\omega_c$, so $\zeta_{\mathrm{mat}} = \max(\zeta_+,\zeta_-)$ in full 3D.
+Hence: (i) for a free-electron magnetized Drude plasma ($\varepsilon_\infty = 1$, or for the background-relative free-carrier susceptibility $\chi_{\mathrm{free}} = \varepsilon/\varepsilon_0 - \varepsilon_\infty I_3$), $\zeta_{\mathrm{mat}} \equiv \omega_p^2/(\omega\gamma)$ does not depend on $B_0$ at any frequency $\omega$ (including cyclotron resonance $\omega = \omega_c$); (ii) for a high-index doped semiconductor in vacuum ($\varepsilon_\infty > 1$, e.g.\ InAs with $\varepsilon_\infty \approx 12.37$), the cross term between the background permittivity $\varepsilon_\infty-1$ and the cyclotron frequency $\omega_c$ in Eq.~\eqref{eq:thm3_drude} makes $\zeta_{\mathrm{mat}}$ depend on $B_0$, most strongly near $\omega_p/\sqrt{\varepsilon_\infty-1}$, where the zero-field value is small.
+
+\item \textbf{(Two bodies in open vacuum).} For any two 3D passive LTI nonreciprocal bodies $1,2$ in open vacuum ($0$) at fixed constitutive tensors $\chi_1,\chi_2$, global detailed balance enforces
+\begin{equation}\label{eq:thm3_2body}
+-\min\!\big(\tau_{1\to 0}(\omega),\,\tau_{0\to 2}(\omega)\big) \le \tau_{1\to 2}(\omega) - \tau_{2\to 1}(\omega) \le \min\!\big(\tau_{0\to 1}(\omega),\,\tau_{2\to 0}(\omega)\big).
+\end{equation}
+Consequently, $\tau_{1\to 2}\equiv \tau_{2\to 1}$ in any closed lossless cavity, where $\tau_{i\to 0}=\tau_{0\to i}=0$, away from the resonances of the empty cavity; and for any near-field family of finite bodies of area $A$ and gap $d\downarrow 0$ satisfying a lower bound $\tau_{1\to 2} \ge c_1 A/d^2 > 0$ together with bounded far-field vacuum coupling $\max(\tau_{0\to 1},\tau_{1\to 0}) \le C k_0^2 A$, the relative directional transmission asymmetry collapses at least as $|\tau_{1\to 2}-\tau_{2\to 1}|/\tau_{1\to 2} \le (C/c_1)\,k_0^2 d^2 = O(k_0^2 d^2)$.
+
+\item \textbf{(Three bodies).} For three passive 3D bodies $A,B,C$ in vacuum (or in a \emph{reciprocal} closed lossless cavity background with $G_0 = G_0^T$, away from the resonances of the empty cavity), if $V_A = V_A^T$ and $V_B = V_B^T$ (in particular, whenever $A,B$ are reciprocal, or non-dichroic gyrotropic/Weyl media with real $\varepsilon_a$), then, with $\Gamma_{\NR,D}$ the invariant $\Gnr(\omega)$ of the material of body $D\in\{A,B,C\}$,
+\begin{equation}\label{eq:thm3_3body_gen}
+\big|\sqrt{\tau_{B\to A}(\omega)} - \sqrt{\tau_{A\to B}(\omega)}\big| \le 2\Gamma_{\NR,A}\sqrt{\tau_{A\to B}} + 2\Gamma_{\NR,B}\sqrt{\tau_{B\to A}} + \Gamma_{\NR,C}\sqrt{\tau_{C\to A}\,\tau_{C\to B}}.
+\end{equation}
+If $A$ and $B$ are reciprocal ($\Gamma_{\NR,A}=\Gamma_{\NR,B}=0$) and only $C$ is nonreciprocal, as in the photon thermal Hall effect, this becomes
+\begin{equation}\label{eq:thm3_3body}
+\big|\sqrt{\tau_{B\to A}(\omega)} - \sqrt{\tau_{A\to B}(\omega)}\big| \le \Gamma_{\NR,C}(\omega)\,\sqrt{\tau_{C\to A}(\omega)\,\tau_{C\to B}(\omega)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm3}.
+
+
+\begin{remark}[Extension of Eq.~\eqref{eq:thm3_3body_gen} to $A$, $B$ with circular dichroism]\label{rem:loewner}
+When $V_A \neq V_A^T$ or $V_B \neq V_B^T$ (circular dichroism), for any passive $\chi$ and unit vector $u$, $|u^\dagger(V - V^T)u| = |\operatorname{Im}(u^\dagger(\chi-\chi^T)u)| \le 2\Gnr\sqrt{(u^\dagger V^T u)(u^\dagger V u)}$, yielding the universal Loewner sandwich $\lambda^{-2} V^T \preceq V \preceq \lambda^2 V^T$ with $\lambda := \sqrt{1+\Gnr^2}+\Gnr$. Setting $\lambda_D := \sqrt{1+\Gamma_{\NR,D}^2}+\Gamma_{\NR,D}$, we have $\|(V_D^T)^{-1/2} V_D^{1/2}\|_{\op} \le \lambda_D$ and $\|V_D^{-1/2}(V_D^T)^{1/2}\|_{\op} \le \lambda_D$. Hence $\|V_A^{1/2} G_{BA}^T V_B^{1/2}\|_F \le \lambda_A\lambda_B\|(V_A^T)^{1/2}G_{BA}^T (V_B^T)^{1/2}\|_F = \lambda_A\lambda_B\frac{1}{2}\sqrt{\tau_{A\to B}}$ (taking the transpose inside $\|\cdot\|_F$), while in the three right-hand terms of Step~3 of the proof in Appendix~\ref{app:thm3}, writing $(V_D^T)^{1/2} G_{BD}^T V_B^{1/2} = [(V_D^T)^{1/2} G_{BD}^T (V_B^T)^{1/2}][(V_B^T)^{-1/2} V_B^{1/2}]$ introduces a single factor $\lambda_B$ on each term ($D=A$: $\|(V_A^T)^{1/2} G_{BA}^T (V_B^T)^{1/2}\|_F = \frac{1}{2}\sqrt{\tau_{A\to B}}$; $D=B$: $\|(V_B^T)^{1/2} G_{BB}^T (V_B^T)^{1/2}\|_{\op} = \|V_B^{1/2}G_{BB}V_B^{1/2}\|_{\op} \le 1$; $D=C$: $\|(V_C^T)^{1/2} G_{BC}^T (V_B^T)^{1/2}\|_F = \frac{1}{2}\sqrt{\tau_{C\to B}}$), yielding the explicit circularly dichroic generalization
+\begin{equation*}
+\sqrt{\tau_{B\to A}} - \lambda_A\lambda_B\sqrt{\tau_{A\to B}} \le 2\Gamma_{\NR,A}\lambda_B\sqrt{\tau_{A\to B}} + 2\Gamma_{\NR,B}\lambda_B\sqrt{\tau_{B\to A}} + \lambda_B\Gamma_{\NR,C}\sqrt{\tau_{C\to A}\tau_{C\to B}},
+\end{equation*}
+and symmetrically with $A\leftrightarrow B$.
+\end{remark}
+
+
+\section{Theorem 4: Limits for All Wavelengths Together}\label{sec:thm4}
+
+\begin{theorem}[Violations of Kirchhoff's law integrated over all wavelengths]\label{thm:broadband}
+Assume $\mathcal{M}(\mathbf{r},\omega)$ is passive, causal (analytic in the open upper half-plane $\mathbb{C}_+ = \{\operatorname{Im}\omega > 0\}$ with reality symmetry $\mathcal{M}(\mathbf{r},-\omega^*) = \mathcal{M}(\mathbf{r},\omega)^*$), and has finite uniform nonreciprocity ceiling $\overline{\Gamma}_{\NR} := \sup_{\omega > 0}\Gnr(\omega) < \infty$ (for $\overline{\Gamma}_{\NR}\to\infty$ the material factor below tends to $1$).
+\begin{enumerate}
+\item \textbf{(Slab on a mirror).} Let a passive causal nonreciprocal slab (homogeneous or laterally periodic in the sense of Appendix~\ref{app:periodic}) of total thickness $d > 0$ and maximum static relative permeability $\mu_s := \esssup_{\mathbf{r}}\mu_{r,\mathrm{stat}}(\mathbf{r})$ backed by a PEC mirror be illuminated by a plane wave at polar angle $\theta\in[0,\pi/2)$ in linear polarization $\mathrm{pol}\in\{\mathrm{TE},\mathrm{TM}\}$ (or, at normal incidence $\theta=0$ on a rotationally symmetric Faraday slab, in circular polarization $\mathrm{pol}=\mathrm{circ}$ with paired circular reflection amplitudes $r_+(\omega), r_-(\omega)$ obeying $r_+(-\omega^*)=r_-(\omega)^*$). Let $e_{\mathrm{pol}}$ and $\alpha_{\mathrm{pol}}$ be the emissivity and the absorptivity of this channel, and $r_{0,\pm}$ the specular reflection amplitudes for incidence at the angles $\pm\theta$ (in circular polarization, $r_{0,\pm}=r_\pm$). Assume that these amplitudes, referenced at the front surface $z=0$, are bounded analytic ($|r_{0,\pm}|\le 1$) in $\mathbb{C}_+$, satisfy standard Rozanov Herglotz/Blaschke boundary regularity at $\omega\to 0$ in $\overline{\mathbb{C}_+}$ (no essential singularity at $\omega=0$), and obey the non-singular static magnetic expansion
+\begin{equation}\label{eq:thm4_static}
+r_{0,\pm}(\pm\theta,\omega) = \mp_{\mathrm{pol}}\Big(1 + 2i\frac{\omega}{c}\mu_{s,\mathrm{eff}}(\pm\theta)\,d\,f_{\mathrm{pol}}(\theta) + o(\omega)\Big) \qquad (\omega\to 0^+),
+\end{equation}
+where $\mp_{\mathrm{pol}} \in \{-1,+1\}$ is the PEC static reflection sign ($-1$ for TE and circular polarizations; $+1$ for TM magnetic-field or $-1$ for TM electric-field reflection convention, leaving $|r_{0,\pm}|$ sign-independent), $\mu_{s,\mathrm{eff}}(\pm\theta) \le \mu_s$ are the direction-dependent effective static relative permeabilities, and $f_{\mathrm{TE}}(\theta) := \cos\theta$, $f_{\mathrm{TM}}(\theta) := \sec\theta$, $f_{\mathrm{circ}}(0) := 1$. Then, integrating over all free-space wavelengths $\lambda = 2\pi c/\omega \in (0,\infty)$,
+\begin{equation}\label{eq:thm4_rozanov}
+\int_0^\infty \big|e_{\mathrm{pol}}(\theta,\lambda) - \alpha_{\mathrm{pol}}(\theta,\lambda)\big|\,d\lambda \le 8\pi^2\,\mu_s\,d\,f_{\mathrm{pol}}(\theta)\,\frac{\overline{\Gamma}_{\NR}}{\sqrt{1+\overline{\Gamma}_{\NR}^2}}.
+\end{equation}
+Static hypothesis~\eqref{eq:thm4_static} holds automatically for homogeneous magnetized Drude metallic slabs ($\mu_{s,\mathrm{eff}} = \mu_s$ with finite $\overline{\Gamma}_{\NR} = |\omega_c|/\gamma$; arbitrary periodic composites containing Drude constituents require their own effective static analysis). As an example with infinite $\overline{\Gamma}_{\NR}$, where the material factor in Eq.~\eqref{eq:thm4_rozanov} is $1$, in the Voigt geometry (magnetization in the plane of the slab and at right angles to the plane of incidence) with TM polarization Eq.~\eqref{eq:thm4_static} also holds with $\mu_{s,\mathrm{eff}}(\pm\theta) < \mu_s$ for an idealized lossless insulating magnetic Weyl semimetal despite its $1/\omega$ anomalous Hall pole; likewise, if a $1/\omega$ Hall pole is paired with insulating $\operatorname{Im}\varepsilon_{xx} = O(\omega)$ loss, $\Gnr(\omega)$ diverges at least like $\omega^{-2}$ (and exactly like $\omega^{-2}$ when $\operatorname{Im}\varepsilon_{xx}\asymp\omega$ with a nondichroic Hall term or uniform circular-loss margin $|\operatorname{Im}\varepsilon_a| \le (1-\delta)\operatorname{Im}\varepsilon_{xx}$, $\delta>0$), so $\overline{\Gamma}_{\NR} < \infty$ is a separate hypothesis on the dispersion of the material.
+
+\item \textbf{(Bounded body, SI units).} Let $\Omega\subset B_R\subset\mathbb{R}^3$ be a bounded passive causal nonreciprocal scatterer for which the weak interior Maxwell solution map on $B_R$ depends continuously on the incident field in $H(\mathrm{curl};B_R)$ (for both $\mathcal{M}$ and $\widetilde{\mathcal{M}}$; automatic for strictly passive or Fredholm-regular bounded scatterers), let $\sigma_{\mathrm{abs}}$ and $\sigma_{\mathrm{ext}}$ be its absorption and extinction cross sections and $\sigma_{\mathrm{em}}$ the absorption cross section of $\widetilde{\mathcal{M}}$, and suppose that its forward scattering amplitudes $f(\hat{\mathbf{n}},\hat{\mathbf{e}},\omega)$ and $\widetilde{f}(\hat{\mathbf{n}},\hat{\mathbf{e}},\omega)$, normalized by $\sigma_{\mathrm{ext}}=(4\pi/k_0)\operatorname{Im}f$, at real unit linear polarization $\hat{\mathbf{e}}\in\mathbb{R}^3$ ($\hat{\mathbf{e}}\cdot\hat{\mathbf{n}}=0$, $\hat{\mathbf{h}}=\hat{\mathbf{n}}\times\hat{\mathbf{e}}$) satisfy the standard Herglotz--Nevanlinna / Sohl--Gustafsson--Kristensson causal regularity conditions~\cite{Sohl2007}: analytic in $\mathbb{C}_+$ with reality symmetry, $f(\omega)/\omega^2$ and $\widetilde{f}(\omega)/\omega^2$ continuous up to $\omega = 0$ in $\overline{\mathbb{C}_+}$ (excluding essential singularities at $0$) with $L^1$ real-axis boundary limits (allowing the upper-semicircle Cauchy contour to pass continuously to the real axis) and $f(\omega)/\omega^2, \widetilde{f}(\omega)/\omega^2 \to 0$ uniformly as $|\omega|\to\infty$ in $\overline{\mathbb{C}_+}$, and that it has a well-posed static dipole response characterized by a finite static $6\times 6$ polarizability tensor $\boldsymbol{\alpha}^{\mathrm{stat}}$ mapping uniform static $(\mathbf{E}_0,\mathbf{H}_0) \mapsto (\mathbf{p},\mathbf{m})$ (with $[\mathbf{p}]=\mathrm{C\,m}$, $[\mathbf{m}]=\mathrm{A\,m^2}$), whose SI volume-normalized blocks (all in $\mathrm{m}^3$) are $\boldsymbol{\gamma}_e := \varepsilon_0^{-1}\boldsymbol{\alpha}_{ee}^{\mathrm{SI}}$, $\boldsymbol{\gamma}_m := \boldsymbol{\alpha}_{hh}^{\mathrm{SI}}$, $\boldsymbol{\gamma}_{eh} := c\,\boldsymbol{\alpha}_{eh}^{\mathrm{SI}}$, and $\boldsymbol{\gamma}_{he} := Z_0\,\boldsymbol{\alpha}_{he}^{\mathrm{SI}}$, forming $\boldsymbol{\gamma}^{\mathrm{stat}} := \begin{psmallmatrix}\boldsymbol{\gamma}_e & \boldsymbol{\gamma}_{eh}\\\boldsymbol{\gamma}_{he} & \boldsymbol{\gamma}_m\end{psmallmatrix}$ with real-axis low-frequency forward-amplitude expansion $\lim_{\omega\to 0}\frac{4\pi c^2 f(\hat{\mathbf{n}},\hat{\mathbf{e}},\omega)}{\omega^2} = (\hat{\mathbf{e}},\hat{\mathbf{h}})^T\boldsymbol{\gamma}^{\mathrm{stat}}(\hat{\mathbf{e}},\hat{\mathbf{h}})$ (derived in Appendix~\ref{app:thm4} from the long-wavelength dipole radiation law for any scatterer with well-posed static bianisotropic potential limit). Then
+\begin{equation}\label{eq:thm4_purcell}
+\int_0^\infty \big|\sigma_{\mathrm{em}}(\hat{\mathbf{n}},\hat{\mathbf{e}},\lambda) - \sigma_{\mathrm{abs}}(\hat{\mathbf{n}},\hat{\mathbf{e}},\lambda)\big|\,d\lambda \le 2\pi^2\,\frac{\overline{\Gamma}_{\NR}}{\sqrt{1+\overline{\Gamma}_{\NR}^2}}\,\big(\hat{\mathbf{e}}^T\boldsymbol{\gamma}_e\hat{\mathbf{e}} + \hat{\mathbf{h}}^T\boldsymbol{\gamma}_m\hat{\mathbf{h}}\big).
+\end{equation}
+(In Gaussian polarizability units $\boldsymbol{\alpha}^{\mathrm{Gauss}} = \boldsymbol{\gamma}/(4\pi)$, the prefactor $2\pi^2$ equals $8\pi^3$; for a conducting sphere of radius $R$ with $\gamma_e = 4\pi R^3$ and $\gamma_m = 0$, Eq.~\eqref{eq:thm4_purcell} equals $8\pi^3 R^3 \overline{\Gamma}_{\NR}/\sqrt{1+\overline{\Gamma}_{\NR}^2}$. For circular polarization $\hat{\mathbf{e}}_\pm$ along $\hat{\mathbf{n}}$ on any \emph{achiral}, rotationally and mirror-symmetric gyrotropic scatterer magnetized along $\hat{\mathbf{n}}$---where mirror reflection across a plane containing $\hat{\mathbf{n}}$ reverses $\mathbf{B}_0\mapsto-\mathbf{B}_0$ ($\mathcal{M}\leftrightarrow\widetilde{\mathcal{M}}$) and swaps $\hat{\mathbf{e}}_+\leftrightarrow\hat{\mathbf{e}}_-$, giving $\sigma_{\mathrm{em},+} = \widetilde{\sigma}_{\mathrm{abs},+} = \sigma_{\mathrm{abs},-} \le \sigma_{\mathrm{ext},-}$ and the real-symmetric paired amplitude $f_+(\omega) + f_-(\omega) = f_{\hat{\mathbf{u}}}(\omega) + f_{\hat{\mathbf{v}}}(\omega)$---the same proof replaces the real transpose quadratic form on the right-hand side of Eq.~\eqref{eq:thm4_purcell} by the Hermitian transverse polarizability $\hat{\mathbf{e}}_\pm^\dagger\boldsymbol{\gamma}_e\hat{\mathbf{e}}_\pm + \hat{\mathbf{h}}_\pm^\dagger\boldsymbol{\gamma}_m\hat{\mathbf{h}}_\pm = \gamma_{e,\perp} + \gamma_{m,\perp}$; rotational symmetry alone does not imply $\sigma_{\mathrm{em},+}=\sigma_{\mathrm{abs},-}$ for reciprocal chiral spheres.)
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm4}.
+
+
+
+\section{Theorem 5: Torque and Helicity}\label{sec:thm5}
+
+\begin{theorem}[Radiated angular momentum and helicity]\label{thm:torque}
+Under the hypotheses of Theorem~\ref{thm:master} ($\Gnr(\omega)<\infty$), consider thermal radiation emitted by a bounded 3D passive nonreciprocal body $\Omega$ at temperature $T$ into cold vacuum at $T_0 < T$, with $\Delta\Theta(\omega) := \Theta(\omega,T) - \Theta(\omega,T_0) > 0$, where $\Theta(\omega,T)=\hbar\omega/(e^{\hbar\omega/(k_BT)}-1)$ is the mean thermal energy of a mode.
+\begin{enumerate}
+\item \textbf{(Torque of rotationally symmetric bodies).} Suppose $\Omega$ and $\mathcal{M}(\mathbf{r},\omega)$ are continuously rotationally symmetric about the $z$-axis ($[S, J_z] = 0$ with the generator $J_z$ of rotations), decomposing $S$ into azimuthal blocks $S^{(m)}$ ($m\in\mathbb{Z}$) such that $T^{(m)} := S^{(m)} - I$ is Hilbert--Schmidt and both $I - (S^{(m)})^\dagger S^{(m)}$ and $I - S^{(m)}(S^{(m)})^\dagger$ are trace-class (automatic for bounded 3D scatterers $\Omega$, where $T^{(m)} = S^{(m)} - I$ is trace-class and hence $S^{(m)} = I + T^{(m)}$ is Fredholm of index zero). Let $\alpha_{\pm m,\nu}=(I-(S^{(\pm m)})^\dagger S^{(\pm m)})_{\nu\nu}$ and $e_{\pm m,\nu}=(I-S^{(\pm m)}(S^{(\pm m)})^\dagger)_{\nu\nu}$ be the absorptivities and emissivities of the radial/polarization subchannels $\nu$. For each $m\ge 1$, let $\Phi_m(\omega) := \frac{\Delta\Theta(\omega)}{2\pi}\sum_\nu(e_{+m,\nu}+e_{-m,\nu})$ be the total spectral radiated power and $\tau_{z;m}(\omega) := \frac{m}{\omega}\frac{\Delta\Theta(\omega)}{2\pi}\sum_\nu(e_{+m,\nu}-e_{-m,\nu})$ the total spectral emitted $z$-angular-momentum flux summed over all subchannels $\nu$, with contributions $\tau_{z;m,\nu}(\omega)$ (opposite in sign to the mechanical recoil torque $-\tau_{z;m}(\omega)$ exerted on the body; all absolute-value bounds below hold identically for both). Then:
+\begin{itemize}
+\item \emph{All radial and polarization modes together, with arbitrary coupling between them:}
+\begin{equation}\label{eq:thm5a}
+\big|\tau_{z;m}(\omega)\big| \le \frac{m}{\omega}\,\frac{\Gnr(\omega)}{\sqrt{1+\Gnr(\omega)^2}}\,\Phi_m(\omega).
+\end{equation}
+Whenever $\Phi_m(\omega) > 0$, $\frac{|\tau_{z;m}(\omega)|}{(m/\omega)\Phi_m(\omega)} \le \frac{\Gnr(\omega)}{\sqrt{1+\Gnr(\omega)^2}} < 1$, so with finite $\Gnr$ the radiation in the orders $\pm m$ cannot consist of one sign of $m$ alone.
+\item \emph{Decoupled/normal subchannel bound:} Whenever a subchannel $\nu$ satisfies $e_{+m,\nu} = \alpha_{+m,\nu}$ (e.g., a quasistatic electric-dipole mode of a homogeneous gyrotropic sphere, or in the 2D per-unit-length analogue of a $k_z=0$ cylindrical TE/TM mode with $\mathbf{B}_0\parallel\hat{\mathbf{z}}$), $|\tau_{z;m,\nu}(\omega)| \le \frac{m}{\omega}\frac{\Delta\Theta(\omega)}{2\pi}\Dmax(\Gnr(\omega))$.
+\item \emph{Small Drude spheres:} For any magnetized Drude sphere ($\varepsilon_\infty \ge 1$, $\Gnr = |\omega_c|/\gamma > 0$), in the normalized Rayleigh limit $k_0 R \to 0$ the electric-dipole $m=\pm 1$ doublet approaches equality in Eq.~\eqref{eq:thm5a}---$\lim_{k_0 R\to 0}\frac{|\tau_{z;1}(\omega_*)|}{(1/\omega_*)\Phi_1(\omega_*)} = \frac{\Gnr}{\sqrt{1+\Gnr^2}}$---at the Fr\"ohlich-detuned frequency $\omega_* > 0$ solving $\frac{(\varepsilon_\infty+2)\omega_*^2 - \omega_p^2}{(\varepsilon_\infty+2)\omega_*\gamma} = \sqrt{1+\Gnr^2}$.
+\end{itemize}
+
+\item \textbf{(Helicity, for bodies of any shape).} For an \emph{arbitrary} 3D passive nonreciprocal scatterer $\Omega$ with no symmetry assumptions (including arbitrarily chiral helices where bare circular dichroism $|e_R - e_L|$ can reach $1$ at $\Gnr = 0$), let $\xi_R, \xi_L \in \mathcal{H}$ be any two unit-power opposite-helicity channel states (e.g., circularly polarized Floquet/waveguide modes or finite-aperture unit-power radiation wavepackets), and define the spin-resolved Kirchhoff contrast
+\begin{equation}\label{eq:thm5_dspin}
+\Delta_{\mathrm{spin}}(\omega) := \big(e(\xi_R) - e(\xi_L)\big) - \big(\alpha(\xi_R) - \alpha(\xi_L)\big).
+\end{equation}
+Then $\Delta_{\mathrm{spin}} \equiv 0$ for every reciprocal body (even arbitrarily chiral), and universally
+\begin{equation}\label{eq:thm5b}
+\big|\Delta_{\mathrm{spin}}(\omega)\big| \le 2\,\Dmax\big(\Gnr(\omega)\big),
+\qquad
+\big|\Delta_{\mathrm{spin}}(\omega)\big| \le \frac{\Gnr(\omega)}{\sqrt{1+\Gnr(\omega)^2}}\big(e(\xi_R) + e(\xi_L) + \alpha(\xi_R) + \alpha(\xi_L)\big).
+\end{equation}
+For exact plane-wave illumination along $\hat{\mathbf{n}}$ of a bounded 3D scatterer in open vacuum obeying the local $H(\mathrm{curl};B_R)$ continuous-dependence hypothesis of Theorem~\ref{thm:broadband}(2), the limit of truncated spherical-wave expansions, as in the proof of Theorem~\ref{thm:broadband}(2), yields for the corresponding combination of cross sections the ceiling $|\Delta\sigma_{\mathrm{spin}}(\hat{\mathbf{n}},\omega)| \le \frac{\Gnr(\omega)}{\sqrt{1+\Gnr(\omega)^2}}(\sigma_{\mathrm{em},R}+\sigma_{\mathrm{em},L}+\sigma_{\mathrm{abs},R}+\sigma_{\mathrm{abs},L})$.
+\end{enumerate}
+\end{theorem}
+
+The proof stands in Appendix~\ref{app:thm5}.
+
+
+
+\section{Comparison with Computations and Measurements}\label{sec:validation}
+
+This section shows how nearly the bounds can be reached, and how published devices compare with them. It is not part of any proof. Unless we say otherwise, computed bodies consist of a magnetized Drude material with $\varepsilon_\infty=12.37$ (the value of InAs) and $\gamma/\omega_p=0.05$, whose field is chosen such that $\Gnr=|\omega_c|/\gamma$ has the stated value. The model leaves out the absorption by optical phonons in real InAs, which matters in the far infrared.
+
+\subsection{Computed Bodies and the Ceiling for Kirchhoff's Law}
+
+\paragraph{Slabs on a mirror} A slab of thickness $d_s$ lies on a perfect mirror and is covered by a lossless germanium layer (refractive index $4$) of thickness $d_c$. In the Faraday geometry the wave arrives at normal incidence along the magnetic field. The two circular polarizations have the reflection amplitudes $r_+$ and $r_-$, and $|e-\alpha|=\big||r_+|^2-|r_-|^2\big|$. In the Voigt geometry the field lies in the plane of the slab and at right angles to the plane of incidence, the wave is TM polarized, and $|e-\alpha|$ is the difference of the reflectances at the angles $\theta$ and $-\theta$. We optimized the frequency, the two thicknesses, and in the Voigt geometry the angle, by a local search from several starting points, so the results are lower bounds for what such slabs can do. Table~\ref{tab:slabs} lists the best slabs with all parameters. The Faraday slabs reach $96.80\%$ to $99.99\%$ of $\Dmax(\Gnr)$, the Voigt slabs $86.78\%$ to $96.05\%$. If the index of the lossless cap is also free, up to $10$ in the Faraday and up to $5$ in the Voigt geometry, the values are $99.59\%$ to $99.997\%$ and $86.79\%$ to $96.74\%$.
+
+\begin{table}[htbp]
+\centering
+\caption{Germanium-capped magnetized Drude slabs on a perfect mirror. The thicknesses $d_s$ (slab) and $d_c$ (cap) are given in units of the free-space wavelength $\lambda$. The last column of each part is $|e-\alpha|/\Dmax(\Gnr)$. In the Voigt geometry the search allowed angles up to $88.24^\circ$, and six optima lie at this limit.}
+\label{tab:slabs}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}cc@{\hskip 12pt}cccc@{\hskip 12pt}ccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Faraday, normal incidence} & \multicolumn{5}{c}{Voigt, TM} \\
+\cmidrule(r{10pt}){3-6}\cmidrule{7-11}
+$\Gnr$ & $\Dmax$ & $\omega/\omega_p$ & $d_s/\lambda$ & $d_c/\lambda$ & reached & $\omega/\omega_p$ & $\theta$ & $d_s/\lambda$ & $d_c/\lambda$ & reached \\
+\midrule
+$0.1$ & $0.0767$ & $0.3913$ & $0.2004$ & $0.0835$ & $96.80\%$ & $0.2799$ & $49.98^\circ$ & $0.0947$ & $0.1289$ & $87.25\%$ \\
+$0.25$ & $0.1886$ & $0.3927$ & $0.1996$ & $0.0836$ & $96.86\%$ & $0.2795$ & $49.40^\circ$ & $0.0912$ & $0.1295$ & $87.12\%$ \\
+$0.5$ & $0.3567$ & $0.0189$ & $0.0076$ & $0.1842$ & $97.19\%$ & $0.2786$ & $47.61^\circ$ & $0.0809$ & $0.1316$ & $86.78\%$ \\
+$0.75$ & $0.4940$ & $0.0215$ & $0.0081$ & $0.0585$ & $98.80\%$ & $0.2561$ & $88.24^\circ$ & $0.0639$ & $0.2071$ & $90.64\%$ \\
+$1$ & $0.6006$ & $0.0300$ & $0.0092$ & $0.1815$ & $99.43\%$ & $0.2546$ & $88.24^\circ$ & $0.0591$ & $0.2082$ & $91.37\%$ \\
+$1.5$ & $0.7429$ & $0.0509$ & $0.0112$ & $0.1780$ & $99.77\%$ & $0.2528$ & $88.24^\circ$ & $0.0512$ & $0.2101$ & $92.86\%$ \\
+$2$ & $0.8256$ & $0.0722$ & $0.0130$ & $0.0502$ & $99.88\%$ & $0.2533$ & $88.24^\circ$ & $0.0467$ & $0.2110$ & $94.07\%$ \\
+$3$ & $0.9078$ & $0.1167$ & $0.0159$ & $0.1708$ & $99.95\%$ & $0.2605$ & $88.24^\circ$ & $0.0421$ & $0.2114$ & $95.50\%$ \\
+$5$ & $0.9629$ & $0.2126$ & $0.0206$ & $0.1650$ & $99.99\%$ & $0.2982$ & $88.24^\circ$ & $0.0379$ & $0.0831$ & $96.05\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Three-dimensional bodies} We also solved Maxwell's equations for arrays of interacting electric dipoles in four shapes: a cube ($6\times6\times6=216$ dipoles on a cubic lattice, edge length $1$), an L-shaped prism ($280$ dipoles: the points of a $7\times7\times7$ lattice in the cube with $x\le0.05$ or $y\le0.05$), a hollow shell ($176$ dipoles: the points of the same lattice at distances between $0.32$ and $0.62$ from the center), and a helix ($216$ dipoles on two turns of radius $0.35$ and height $1.1$). The wavenumber is $k_0=2$ in these units, and $\omega/\omega_p=0.30$. Each dipole has the Clausius--Mossotti polarizability of a sphere whose radius is $0.42$ times the smallest distance between dipoles, and it includes radiation damping. These arrays are exact finite systems that obey the hypotheses of the theorems in discrete form. They are not converged solutions for continuous bodies.
+
+For $\Gnr\in\{0.25,0.5,1,2,3,5\}$ we computed the norms of the contractions $\widehat K_A$ and $\widehat K_E$ in~\eqref{eq:thm1c}, and the largest values of $|e-\alpha|$ and of $|e-\alpha|/(e+\alpha)$ over all channel states. The channels are the $71$ to $131$ eigenvectors of $\ImH G_0$ on the array whose eigenvalues exceed $10^{-11}$ times the largest one; the omitted eigenvalues carry less than $2.4\times10^{-11}$ of the trace. In all $24$ cases the two norms are at most $1$ and lie between $0.9936$ and $1$. So the inequality of Theorem~\ref{thm:master} is nearly an equality for bodies of quite different shapes. The cube reaches $|e-\alpha|=0.558$ at $\Gnr=1$, which is $92.9\%$ of $\Dmax(1)$. The helix reaches $99.89\%$ of the ceiling for the ratio $|e-\alpha|/(e+\alpha)$ at $\Gnr=1$.
+
+\subsection{Published Thermal Emitters}
+
+\paragraph{Measurements} Two groups report reflectance contrasts of InAs emitters together with the magnetic field, the effective mass, and the scattering rate, from which $\Gnr$ follows (Table~\ref{tab:experiments}, part~(a)). The flat wafer of Pajovic et al.~\cite{Pajovic2024} reaches about $32\%$ and $71\%$ of $\Dmax(\Gnr)$ at $0.07$ and $0.16$ tesla. The structured emitter of Christiansen et al.~\cite{Christiansen2026} reaches $11\%$ and $21\%$ at $0.48$ tesla, for two choices of wavelength and polarization. All four values lie below the ceiling. In the second experiment the lattice period of $11.5\,\mu\mathrm m$ opens a further diffraction order at the angle of $57.3^\circ$, so the specular contrast is not exactly $|e-\alpha|$. The specular contrast itself also obeys the ceiling, by~\eqref{eq:thm1_2port} applied to the two specular channels and Step~2 of the proof of Theorem~\ref{thm:kirchhoff}. Other published emitters, for example that of~\cite{Zhang2025} at $540$ kelvin, are not in the table, because the scattering rate at the temperature of the experiment is not reported as a number, or because the contrast is shown only in a plot.
+
+\paragraph{A computed emitter} Cui and Raman~\cite{CuiRaman2026} propose InAs emitters at low magnetic fields on the basis of perturbation theory and state peak contrasts of $0.7$ to $0.8$. For their material parameters $\Gnr\approx1.72$, and Theorem~\ref{thm:kirchhoff} allows at most $\Dmax(1.72)=0.785$ at any single frequency, so the upper end of this range cannot be reached exactly.
+
+\paragraph{Topological magnets} Jiang et al.~\cite{Jiang2026} compute the emission of slabs of magnetic topological materials from first principles, and of InAs at $1$ tesla for comparison. Their tables contain $63$ entries from which $\Gnr$ can be computed. For the five InAs entries it follows either from the printed permittivities ($\Gnr=0.145$ to $0.339$) or from the printed formula for the effective mass ($\Gnr=0.131$ to $0.320$). The computed contrasts are at most $72.5\%$ of the ceiling in the first case and $80.1\%$ in the second. For the $58$ entries on topological magnets, the permittivity is printed only at one frequency, which can differ from the frequency of the largest contrast. The comparison in Figure~\ref{fig:kirchhoff_isolators}(a) is therefore only a rough guide. With $\Gnr$ taken at the printed frequency, $56$ entries lie below the ceiling, and two entries for $\mathrm{Eu}_3\mathrm{In}_2\mathrm{As}_4$ lie above it. These two do not contradict Theorem~\ref{thm:kirchhoff}, because $\Gnr$ at the frequency of the largest contrast is not known. We show them as open circles.
+
+\begin{table}[htbp]
+\centering
+\caption{Published measurements and the limits of Theorems~\ref{thm:master} and~\ref{thm:kirchhoff}. For the emitters, $|\Delta R|$ is the measured reflectance contrast. For the garnet devices, IL is the measured insertion loss, and the floor is that of an ideal two-port isolator or of an ideal symmetric four-port circulator with the same material.}
+\label{tab:experiments}
+\footnotesize
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{(a) Thermal emitters made of InAs} \\
+Source & Emitter & Field (T) & $\Gnr$ & $|\Delta R|$ & $\Dmax(\Gnr)$ & Ratio \\
+\midrule
+Pajovic et al.~\cite{Pajovic2024} & flat wafer, TM & $0.07$ & $0.0809$ & $\approx0.02$ & $0.0622$ & $32\%$ \\
+Pajovic et al.~\cite{Pajovic2024} & flat wafer, TM & $0.16$ & $0.1850$ & $\approx0.10$ & $0.1408$ & $71\%$ \\
+Christiansen et al.~\cite{Christiansen2026} & Ge resonators, TE and TM & $0.48$ & $0.4508$ & $0.035$ & $0.3259$ & $11\%$ \\
+Christiansen et al.~\cite{Christiansen2026} & Ge resonators, TM & $0.48$ & $0.4508$ & $0.067$ & $0.3259$ & $21\%$ \\
+\midrule
+\multicolumn{7}{@{}l}{(b) Devices with cerium-doped yttrium iron garnet (Ce:YIG)} \\
+Source & Device & Ports & deg/dB & $\Gnr$ & IL (dB) & Floor (dB) \\
+\midrule
+Ren et al.~\cite{Ren2026} & interferometer, TM & $2$ & $72.7^{a}$ & $11.02$ & $1.2$ & $0.036$ \\
+Yan et al.~\cite{Yan2020} & ring resonator, TM & $2$ & $53.6^{b}$ & $8.13$ & $1.0$ & $0.065$ \\
+Yan et al.~\cite{Yan2020} & interferometers, TM and TE & $2$ & $53.6^{b}$ & $8.13$ & $2.3$ and $3.0$ & $0.065$ \\
+Yan et al.~\cite{Yan2020} & circulators, TM and TE, best path & $4$ & $53.6^{b}$ & $8.13$ & $2.3$ and $3.0$ & $1.066^{c}$ \\
+Zhang et al.~\cite{Zhang2019} & interferometers, TM and TE & $2$ & $27.3^{b}$ & $4.13$ & $5.0^{d}$ and $9.0$ & $0.247$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{0.96\textwidth}
+\footnotesize
+$^{a}$Calculated by the authors of~\cite{Ren2026} from a loss breakdown of the device.
+$^{b}$Uses a film loss of $110$ dB/cm, which~\cite{Yan2020} takes from the literature; we apply the same value to the earlier devices of~\cite{Zhang2019}.
+$^{c}$For orientation only: this floor is for $S=tP_4$, and the measured circulators are neither exactly symmetric nor free of leakage.
+$^{d}$Lower end of the reported range of $5$ to $6$ dB.
+\end{minipage}
+\end{table}
+
+\subsection{Published Isolators and Circulators}
+
+Part~(b) of Table~\ref{tab:experiments} compares integrated garnet devices~\cite{Zhang2019,Yan2020,Ren2026} with the floors of Theorem~\ref{thm:master}. For garnets, $\Gnr$ comes from the Faraday figure of merit by the leading term of~\eqref{eq:thm1_garnet}. The review~\cite{Mikhail2026} lists more devices, but without the absorption of the garnet film the floor cannot be computed.
+
+All two-port isolators in the table lose at least $0.9$ dB more than their floors. The floors refer to perfect isolation. With the measured isolation of $27.6$ to $32$ dB, inequality~\eqref{eq:thm1_2port} lowers them by at most $0.015$ dB. So the loss of these isolators does not come from a fundamental limit of the garnet: for the device of Ren et al.~\cite{Ren2026}, the distance to the limit is $1.16$ dB.
+
+For circulators the limit is closer. With the garnet of Yan et al.~\cite{Yan2020}, an ideal symmetric four-port circulator $S=tP_4$ loses at least $1.066$ dB. This value depends on the assumed film loss of $110$ dB/cm, and unlike that of the isolator it is sensitive to leakage: the network of Remark~\ref{rem:leakage} loses only $0.52$ dB, at an isolation of $25$ dB. The two-port ring isolator on the same chip platform has a floor of $0.065$ dB and loses $1.0$ dB. The measured four-port circulators are the interferometers of the same table, now used with all four ports. Their paths have unequal loss, from $2.3$ to $3.8$ dB (TM) and from $3.0$ to $4.4$ dB (TE). They are not exactly symmetric, so the floors for symmetric circulators are a guide for them and not a strict limit.
+
+\subsection{Heat Transfer between Two and Three Bodies}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_3d_rht_multibody.pdf}
+\caption{Heat transfer between nonreciprocal bodies (Theorem~\ref{thm:rht}). (a)~Relative difference between the two directions of heat transfer, against the distance $d_{\mathrm{cc}}$ of the centers. For two bodies (circles), it falls as they approach each other. For three equal magnetized bodies at the corners of an equilateral triangle (squares), it rises. The dotted line is the bound~\eqref{eq:thm3_2body} for two bodies, divided by $\tau_{1\to2}$. (b)~The material factor $\zeta_{\mathrm{mat}}$ at $\omega/\omega_p=0.30$ and $\gamma/\omega_p=0.05$. It does not depend on the magnetic field for free electrons ($\varepsilon_\infty=1$), but it does for InAs in vacuum. Inset: the left-hand side of~\eqref{eq:thm3_3body} divided by the right-hand side, for the $48$ computed cases with one magnetized body and two reciprocal ones.}
+\label{fig:rht}
+\end{figure}
+
+Figure~\ref{fig:rht}(a) shows computed transmissions between small clusters. Each body consists of $27$ dipoles on a $3\times3\times3$ lattice with spacing $0.04/k_0$. The polarizability is that of spheres whose radius is $0.4$ times the spacing, at $\omega/\omega_p=0.30$. We take $16$ distances of the centers with $k_0d_{\mathrm{cc}}$ from $0.14$ to $2.5$ and $\Gnr\in\{0.5,1.5,3\}$. The distance of the centers is not the clearance $d$ of Theorem~\ref{thm:rht}(2).
+
+For two bodies, a symmetric arrangement would make the two directions equal for trivial reasons. We therefore break all symmetries. The second body has $0.7$ times the field of the first, with reversed sign and an axis tilted by $35^\circ$ about the line through the centers, and it is evaluated at $\omega/\omega_p=0.308$. In addition, some corner dipoles are displaced (in the first body by $0.015/k_0$ along $z$ where $x,y>0$, in the second by $0.012/k_0$ along $y$ where $x<0<z$). In all $48$ cases the identity $\tau_{1\to2}-\tau_{2\to1}=\tau_{0\to1}-\tau_{1\to0}$ from the proof of Theorem~\ref{thm:rht}(2) holds with an error below $10^{-10}$. As $k_0d_{\mathrm{cc}}$ falls from $2.5$ to $0.14$, the relative difference between the two directions falls by the factors $3402$, $2017$, and $317$ for $\Gnr=0.5$, $1.5$, and $3$; for $\Gnr=0.5$ it falls from $2.7\times10^{-3}$ to $7.9\times10^{-7}$.
+
+Three equal magnetized clusters behave in the opposite way. For $\Gnr=1.5$, the relative difference between the two directions around the triangle grows by a factor of $1881$ over the same distances and reaches $5.4\%$. Theorem~\ref{thm:rht}(3) is an upper bound and does not predict this growth. It is tested by the third set of cases, in which $A$ and $B$ are reciprocal and only $C$ is magnetized. There the left-hand side of~\eqref{eq:thm3_3body} is at most $0.2554$ times the right-hand side.
+
+Figure~\ref{fig:rht}(b) shows the material factor~\eqref{eq:thm3_drude} for the singular-value bound. For $\varepsilon_\infty=1$ it keeps the value $\omega_p^2/(\omega\gamma)=66.67$ at every field. For InAs in vacuum it rises from $1.98$ without a field to $1763$ at $\omega_c/\omega_p=1.5$.
+
+\subsection{All Wavelengths}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_broadband_causal_sumrules.pdf}
+\caption{Violation of Kirchhoff's law integrated over the wavelengths from $0.15$ to $6000\,\mu\mathrm m$ (Theorem~\ref{thm:broadband}). (a)~Magnetized InAs slabs without a cap, $1\,\mu\mathrm m$ thick, on a perfect mirror, with the bound~\eqref{eq:thm4_rozanov} for $\theta=0^\circ$ and $\theta=60^\circ$. (b)~A model of a magnetized Drude sphere with $\varepsilon_\infty=1$ and radius $R=0.05\,\mu\mathrm m$ in circularly polarized light, with its bound.}
+\label{fig:broadband}
+\end{figure}
+
+Figure~\ref{fig:broadband} uses a plasma wavelength of $15\,\mu\mathrm m$, five values of $\Gnr$ from $0.25$ to $5$, and a logarithmic grid of $20\,000$ wavelengths; with $60\,000$ wavelengths the integrals change by less than $10^{-5}$ of their values. The slabs reach $3.6\%$ to $5.4\%$ of the bound at normal incidence and $1.6\%$ to $7.5\%$ at $30^\circ$ and $60^\circ$. These slabs have a single resonance and are not optimized. How much of the bound a better design can reach is Open Question~9.2 below. The sphere is described by a model with one uniform mode, which is defined in Appendix~\ref{app:sphere}, where we also prove the bound for this model. It reaches $64.3\%$ to $89.2\%$.
+
+\subsection{Torque and Helicity}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_torque_and_chiral_spin.pdf}
+\caption{Angular momentum and helicity (Theorem~\ref{thm:torque}). (a)~The torque in the orders $\pm m$, in units of $(m/\omega)\Phi_m$. Black: the ceiling of Theorem~\ref{thm:torque}. Dashed: the value $1$ that follows without the material factor. Stars: the electric-dipole doublet of a magnetized Drude sphere in the limit $k_0R\to0$, at the frequency $\omega_*$ of Theorem~\ref{thm:torque}, which lies on the ceiling. Colored lines: two rings of dipoles at a fixed frequency. (b)~A helix of dipoles. Black: the ceiling $2\Dmax(\Gnr)$ for the combination $(e_R-\alpha_R)-(e_L-\alpha_L)$ (blue). Without a magnetic field the helix still radiates the two helicities differently (red), but the blue combination vanishes, as Theorem~\ref{thm:torque} requires.}
+\label{fig:torque}
+\end{figure}
+
+In Figure~\ref{fig:torque}(a), the body consists of two parallel rings of $24$ dipoles with radius $0.55$ at the heights $\pm0.12$, for $k_0=1.8$ and $\omega/\omega_p=0.30$. It has a $24$-fold axis instead of full rotational symmetry. This mixes the orders $m$ and $m\pm24$, but the higher ones radiate very weakly at this size. The torque stays below the ceiling in all $18$ cases ($m=1,2,3$ and six values of $\Gnr$) and reaches $97.3\%$ of it for $m=3$ and $\Gnr=1$.
+
+Figure~\ref{fig:torque}(b) shows a helix of $48$ dipoles with two turns, radius $0.45$, and height $1.4$, for $k_0=2.2$ and $\omega/\omega_p=0.30$. The states $\xi_R$ and $\xi_L$ are beams of pure helicity around the axis, with amplitude proportional to $e^{3\cos\vartheta}$ at the angle $\vartheta$ from it. Without a magnetic field, $|e_R-e_L|=3.1\times10^{-4}$, and the combination $(e_R-\alpha_R)-(e_L-\alpha_L)$ vanishes to the accuracy of the computation. With a field it reaches $3.4\times10^{-3}$ at $\Gnr=2$, far below the ceiling, because this small helix interacts only weakly with the two beams.
+
+\section{Discussion and Open Questions}\label{sec:discussion}
+
+The theorems turn a material constant into a limit for devices. Three consequences seem useful in practice.
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \emph{For low loss, the architecture of an isolator matters more than the garnet.} For the garnets in Table~\ref{tab:experiments} with a Faraday figure of merit of $54$ to $73$ degrees per decibel ($\Gnr\approx8$ to $11$), the floor of an ideal two-port isolator is $0.036$ to $0.065$ dB, and that of an ideal symmetric circulator with three or four ports is $0.68$ to $1.07$ dB. With the leading-order conversion~\eqref{eq:thm1_garnet}, an ideal symmetric circulator with a loss below $0.5$ dB needs a figure of merit above $99.2$ degrees per decibel for three ports ($\Gnr\approx15.0$) and above $114.5$ for four ports ($\Gnr\approx17.4$), whatever the design of its cavities and waveguides. The networks with leakage in Remark~\ref{rem:leakage} reach $0.5$ dB at about $65$ degrees per decibel for three ports (isolation $31$ dB) and $55$ for four ports (isolation $25$ dB). For large $\Gnr$ even they lose more than the ideal isolator by a factor of order $\Gnr$.
+\item \emph{For thermal emitters made of a magnetized semiconductor, the mobility and the field set the limit.} For fixed effective mass and scattering rate, $\Gnr=\mu_e|B_0|$ does not depend on the carrier density, the wavelength, or $\varepsilon_\infty$. In a real semiconductor the carrier density changes the effective mass and the scattering rate, and through them $\mu_e$. A contrast above $\Dmax(\mu_e|B_0|)$ needs more mobility or more field; geometry cannot provide it. By Theorem~\ref{thm:broadband}, a thinner slab on a mirror can keep a given contrast only over a smaller range of wavelengths.
+\item \emph{A strong asymmetry of the heat transfer at small gaps needs a third body.} For two bodies with fixed material tensors in vacuum, the difference between the two directions is bounded by the exchange with the far field (Theorem~\ref{thm:rht}(2)). This does not concern thermal rectifiers whose materials change with temperature, because there the tensors differ between the two directions of operation. A third nonreciprocal body allows circulating currents, with the limit~\eqref{eq:thm3_3body}.
+\end{enumerate}
+
+A device that passes the limits set by $\Gnr$ has to give up one of the hypotheses: passivity, linearity, locality, or constancy in time~\cite{SounasAlu2017}, or, for an emitter, the uniform temperature, and for a circulator, the symmetry between its ports. Three questions remain open.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item \textbf{Open Question 9.1 (Nonlocal media).} Consider passive linear media with a nonlocal response $\mathcal{M}(\mathbf{r},\mathbf{r}',\omega)$, for example hydrodynamic magnetized plasmas or nonlocal quantum-Hall conductors. The ceilings $\Dmax(\Gnr)$ and~\eqref{eq:thm1_circ} follow as before whenever the integral of the nonreciprocal part is bounded by $\Gnr$ times the geometric mean of the powers that the two fields dissipate. Which boundary conditions and kernels guarantee such an estimate, and can the resulting bounds still be attained?
+\item \textbf{Open Question 9.2 (Sharpness over all wavelengths).} At a single frequency, germanium-capped InAs slabs reach more than $99\%$ of the ceiling in Theorem~\ref{thm:kirchhoff} for $\Gnr\ge1$. Causal slabs with one resonance reach only up to $5.4\%$ (Faraday) and $7.5\%$ (Voigt) of the bound~\eqref{eq:thm4_rozanov}. What is the largest fraction that passive causal gyrotropic absorbers with several resonances can reach?
+\item \textbf{Open Question 9.3 (Sharpness for three bodies).} In our computations with two reciprocal bodies $A$, $B$ and one nonreciprocal body $C$, the left-hand side of~\eqref{eq:thm3_3body} reached $0.2554$ times the right-hand side. Over all disjoint strictly passive bodies of this kind with $\Gamma_{\NR,C}\sqrt{\tau_{C\to A}\tau_{C\to B}} > 0$, what is the largest possible fraction?
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+\section{Proofs of the Theorems}
+\label{app:proofs}
+
+\Needspace{6\baselineskip}
+\subsection{Proof of Theorem~\ref{thm:master}}
+\label{app:thm1}
+
+\begin{proof}
+\emph{Step 1 (Weak $H(\mathrm{curl})$ identities).} For any $a,b\in\mathcal{H}$, let $(\mathbf{E}_a,\mathbf{H}_a), (\mathbf{E}_b,\mathbf{H}_b)\in H(\mathrm{curl};B_R)^2$ be the unique Maxwell solutions. Applying Green's curl identity on the bounded Lipschitz domain $B_R$~\cite{Monk2003} (Theorem~3.31) together with passivity $\ImH\mathcal{M}\succeq 0$ on $B_R\setminus\Omega_{\NR}$ yields
+\begin{equation}\label{eq:poynting_sub}
+a^\dagger(I - S^\dagger S)a = \omega\int_{B_R}\Psi_a^\dagger(\ImH\mathcal{M})\Psi_a\,d^3\mathbf{r} \ge \omega\int_{\Omega_{\NR}}\Psi_a^\dagger(\ImH\mathcal{M})\Psi_a\,d^3\mathbf{r}.
+\end{equation}
+Similarly, integrating $\nabla\cdot(\mathbf{E}_a\times\mathbf{H}_b - \mathbf{E}_b\times\mathbf{H}_a)$ over $B_R$ and substituting Eq.~\eqref{eq:maxwell} yields the bianisotropic Lorentz reciprocity identity~\cite{Kong1972}:
+\begin{equation}\label{eq:lorentz_vol}
+a^T(S - S^T)b = \frac{i\omega}{2}\int_{\Omega_{\NR}}\Psi_a(\mathbf{r})^T \mathcal{N}(\mathbf{r},\omega)\Psi_b(\mathbf{r})\,d^3\mathbf{r},
+\end{equation}
+since $\mathcal{N}=0$ a.e.\ outside $\Omega_{\NR}$.
+
+\emph{Step 2 (Pointwise estimate and Cauchy--Schwarz).} By Definition~\ref{def:gamma},
+\begin{equation*}
+|\Psi_a^T\mathcal{N}\Psi_b| \le 2\Gnr(\omega)\big(\Psi_a^\dagger(\ImH\mathcal{M})\Psi_a\big)^{1/2}\big(\Psi_b^\dagger(\ImH\mathcal{M})\Psi_b\big)^{1/2}
+\end{equation*}
+a.e.\ on $\Omega_{\NR}$. Integrating over $\Omega_{\NR}$, applying $L^2(\Omega_{\NR})$ Cauchy--Schwarz, and invoking Eq.~\eqref{eq:poynting_sub} directly gives Eq.~\eqref{eq:thm1a}. Applying Eq.~\eqref{eq:thm1a} to the transposed medium $\widetilde{\mathcal{M}}$---which satisfies $S(\widetilde{\mathcal{M}}) = S^T$, $\Gnr(\widetilde{\mathcal{M}}) = \Gnr(\mathcal{M})$, and $I - (S^T)^\dagger S^T = (I - SS^\dagger)^T$---gives Eq.~\eqref{eq:thm1b}.
+
+\emph{Step 3 (Factorization).} Set $A := (I - S^\dagger S)^{1/2} \succeq 0$. Since $(I - S^\dagger S)^* = (I - S^\dagger S)^T$, we have $\|A^T a^*\|^2 = (a^*)^\dagger(I - S^\dagger S)^T a^* = a^\dagger(I - S^\dagger S)a = \|Aa\|^2$. Thus Eq.~\eqref{eq:thm1a} reads $|\langle a^*, (S - S^T)b\rangle| \le \Gnr\|A^T a^*\|\,\|Ab\|$. When $\Gnr = 0$, Eq.~\eqref{eq:thm1c} holds trivially with $\widehat{K}_A = \widehat{K}_E = 0$. For $\Gnr > 0$, by Douglas's operator factorization theorem~\cite{Douglas1966}, the bounded sesquilinear form $B(A^T u, Av) := -i\,\Gnr^{-1}\langle u,(S-S^T)v\rangle$ obeys $|B(A^T u, Av)| \le \|A^T u\|\,\|Av\|$ and extends uniquely by continuity to $\overline{\operatorname{ran}(A^T)}\times\overline{\operatorname{ran}(A)}$ and by zero on the orthogonal complements, yielding a contraction $\widehat{K}_A$ ($\|\widehat{K}_A\|_{\op}\le 1$) satisfying the first equality of Eq.~\eqref{eq:thm1c} without inverting $A$. The same argument on Eq.~\eqref{eq:thm1b} yields $\widehat{K}_E$. If $A\xi=0$, Eq.~\eqref{eq:thm1a} forces $a^T(S-S^T)\xi=0$ for all $a\in\mathcal{H}$, so $S\xi=S^T\xi$.
+
+\emph{Step 4 (Material reductions).} For magnetized Drude circular eigenvalues $\varepsilon_\pm/\varepsilon_0 = \varepsilon_\infty - \omega_p^2/[\omega(\omega\pm\omega_c+i\gamma)]$, direct algebra yields
+\begin{equation*}
+\varepsilon_+ - \varepsilon_- = \varepsilon_0\frac{2\omega_p^2\omega_c}{\omega(\omega+\omega_c+i\gamma)(\omega-\omega_c+i\gamma)},
+\qquad
+\sqrt{\operatorname{Im}\varepsilon_+\operatorname{Im}\varepsilon_-} = \varepsilon_0\frac{\omega_p^2\gamma}{\omega|\omega+\omega_c+i\gamma|\,|\omega-\omega_c+i\gamma|}.
+\end{equation*}
+Substituting into Eq.~\eqref{eq:gamma_gyro} cancels $\varepsilon_0$, $\omega$, $\omega_p$, $\varepsilon_\infty$, and both resonance denominators identically, proving Eq.~\eqref{eq:thm1_drude}. For real-$g$ nondichroic garnets, expanding $n_\pm = \sqrt{\varepsilon_r \pm g + i\varepsilon''} = \sqrt{\varepsilon_r} + (\pm g + i\varepsilon'')/(2\sqrt{\varepsilon_r}) - (\pm g + i\varepsilon'')^2/(8\varepsilon_r^{3/2}) + O(\delta^3)$ ($\delta := \max(|g|,\varepsilon'')/\varepsilon_r$) shows that the quadratic cross-term cancels in $\operatorname{Re}(n_+ - n_-)$ (where $-2i g\varepsilon''$ is purely imaginary) and the linear-in-$g$ term cancels in the mean circular power attenuation $\alpha_{\mathrm{loss}} = k_0\operatorname{Im}(n_+ + n_-)$ (where $-(g^2 - (\varepsilon'')^2)$ is purely real), giving Faraday rotation $|\theta_F| = \frac{1}{2}k_0|\operatorname{Re}(n_+ - n_-)| = k_0|g|/(2\sqrt{\varepsilon_r})\,[1 + O(\delta^2)]$ and $\alpha_{\mathrm{loss}} = k_0\varepsilon''/\sqrt{\varepsilon_r}\,[1 + O(\delta^2)]$, whence $|\mathrm{FoM}|\,[\mathrm{deg/dB}] = \frac{180/\pi}{10/\ln 10}\frac{|\theta_F|}{\alpha_{\mathrm{loss}}} = \frac{9\ln 10}{\pi}\frac{|g|}{\varepsilon''}[1 + O(\delta^2)] = \frac{9\ln 10}{\pi}\Gnr + O(\delta^2\Gnr)$.
+
+\emph{Step 5 (Isolators, circulators, and attainment).} Taking $a=e_2, b=e_1$ in Eq.~\eqref{eq:thm1a} and noting $\alpha_1 \le 1-|S_{21}|^2$, $\alpha_2 \le 1-|S_{12}|^2$ proves Eq.~\eqref{eq:thm1_2port}, and setting $S_{12}=0$ gives Eq.~\eqref{eq:thm1_iso}. 
+
+For attainment, the scattering matrix $S = \begin{psmallmatrix}0&0\\t&0\end{psmallmatrix}$ with $t = \Gnr/\sqrt{1+\Gnr^2}$ has impedance matrix $Z = (I_2+S)(I_2-S)^{-1} = \begin{psmallmatrix}1&0\\2t&1\end{psmallmatrix}$, which satisfies $DQ^T Z QD = I_2 + \Gnr J_2 = Z_g$ identically. Since $Q$ and $D$ are lossless reciprocal networks and $Z_g$ has $\ReH Z_g = I_2$ and $\frac{1}{2}(Z_g - Z_g^T) = \Gnr J_2$, embedding $Z_g$ in $(Q,D)$ realizes $S$ with exact equality. 
+
+For $S = t P_N$, $I - S^\dagger S = (1-|t|^2)I_N$, so Eq.~\eqref{eq:thm1a} forces $|t|\,\|P_N - P_N^T\|_{\op} \le \Gnr(1-|t|^2)$. Because $P_N$ is unitary circulant with eigenvalues $e^{i2\pi k/N}$, $P_N - P_N^T = P_N - P_N^\dagger$ has eigenvalues $2i\sin(2\pi k/N)$, giving $c_N = 2\max_k|\sin(2\pi k/N)|$ and solving the quadratic $\Gnr|t|^2 + c_N|t| - \Gnr \le 0$ yields Eq.~\eqref{eq:thm1_circ}. Conversely, for every $N \ge 3$ and $\Gnr > 0$, choosing the real positive root $t = (\sqrt{4\Gnr^2+c_N^2}-c_N)/(2\Gnr) \in (0,1)$, setting $S = t P_N$ and $B := I_N - S$ (real invertible since $t < 1$), and forming the inverse-Cayley impedance matrix $Z := (I_N + S)B^{-1} = -I_N + 2B^{-1}$ yields
+\begin{equation*}
+\ReH Z = \frac{Z + Z^\dagger}{2} = (1-t^2)B^{-T}B^{-1} \succ 0,
+\qquad
+\frac{Z - Z^T}{2} = B^{-T}(S - S^T)B^{-1} = t B^{-T}(P_N - P_N^T)B^{-1}.
+\end{equation*}
+Because $M := (1-t^2)^{1/2}B^{-1}$ is real invertible with $M^T M = \ReH Z$, real transformer congruence $Z_0 := M^{-T} Z M^{-1} = I_N + \frac{t}{1-t^2}(P_N - P_N^T)$ reduces $Z$ to unit resistors plus a real skew-symmetric part whose canonical orthogonal block decomposition consists of independent $2\times 2$ ideal gyrators with maximum gyration resistance $\Gamma_{\mathrm{net}}(Z) = \|M^{-T}\frac{Z-Z^T}{2}M^{-1}\|_{\op} = \frac{t c_N}{1-t^2} = \Gnr$ identically, realizing equality in Eq.~\eqref{eq:thm1_circ} for every $N \ge 3$ within the passive resistor--transformer--gyrator network class. 
+
+Finally, terminating port $3$ of a symmetric 3-port circulator $S = t P_3$ with a passive reciprocal matched load imposes $a_3 = 0$ (zero re-injection from port $3$), so the resulting 2-port scattering matrix satisfies $S_{21}^{\mathrm{2port}} = t$, $S_{12}^{\mathrm{2port}} = 0$, $S_{11}^{\mathrm{2port}} = S_{22}^{\mathrm{2port}} = 0$; since port $3$ termination leaves $t$ unchanged while adding dissipation solely in the reciprocal load, Eq.~\eqref{eq:thm1_circ} with $c_3 = \sqrt{3}$ directly governs $|S_{21}^{\mathrm{2port}}| = |t|$, so that its forward insertion loss obeys the $O(\Gnr^{-1})$ floor of the circulator and not only the $O(\Gnr^{-2})$ floor.
+\end{proof}
+
+\begin{proof}[Proof of the statements in Remark~\ref{rem:leakage}]
+Set $\theta_k:=2\pi k/N$. The matrix $P_N$ has orthonormal eigenvectors $v_k$ with eigenvalues $e^{i\theta_k}$, and $v_{-k}=v_k^*$ can be chosen. So $Sv_k=\lambda_kv_k$ and $S^Tv_k=\lambda_{-k}v_k$ with $\lambda_k=\sum_js_je^{ij\theta_k}$, and Eq.~\eqref{eq:thm1a} with $a=v_{-k}$ and $b=v_k$ gives
+\[
+|\lambda_k-\lambda_{-k}|\le\Gnr\sqrt{(1-|\lambda_k|^2)(1-|\lambda_{-k}|^2)} .
+\]
+Set $u_k:=\lambda_ke^{-i\theta_k}$. Then $|u_k|\le1$ and $s_1=\frac1N\sum_ku_k$. Let $\eta:=1-|s_1|$. If $\eta>\bar c_N/\Gnr$, the claim holds, because $1-|s_1|^2\ge\eta$. Otherwise write $s_1=|s_1|e^{i\varphi}$. Since all $|u_k|\le1$, we have $\operatorname{Re}(e^{-i\varphi}u_k)\ge1-N\eta$, hence $|u_k-e^{i\varphi}|\le\sqrt{2N\eta}$, and therefore
+\[
+|\lambda_k-\lambda_{-k}|\ge2|\sin\theta_k|-2\sqrt{2N\eta}.
+\]
+On the other side, $1-x^2\le2(1-x)$ for $0\le x\le1$ gives
+\[
+\sqrt{(1-|\lambda_k|^2)(1-|\lambda_{-k}|^2)}\le2\sqrt{(1-|u_k|)(1-|u_{-k}|)}\le(1-|u_k|)+(1-|u_{-k}|).
+\]
+We sum over $k=1,\dots,N$ and use $\sum_k(1-|u_k|)\le N\eta$. This gives $2N\eta\,\Gnr\ge2\sum_k|\sin\theta_k|-2N\sqrt{2N\eta}$, that is, $\eta\ge\frac{1}{\Gnr}\big(\frac{\bar c_N}{2}-\sqrt{2N\eta}\big)$. With $\eta=O(\Gnr^{-1})$ and $1-|s_1|^2=\eta(2-\eta)$, Eq.~\eqref{eq:leak} follows.
+
+For the networks, take $\lambda_k=t_ke^{i\theta_k}$, and replace $t_k=1$ by $1-\epsilon$ where $\sin\theta_k=0$. Then $S$ is real, normal, and strictly contractive, and $Z=(I_N+S)(I_N-S)^{-1}$ is a real strictly passive impedance matrix with
+\[
+\Gamma_{\mathrm{net}}(Z)=\max_k\frac{2|\sin\theta_k|\,t_k}{1-t_k^2}=\Gnr .
+\]
+As $\epsilon\to0$, the forward transmission tends to $\frac1N\sum_kt_k=1-\bar c_N/(2\Gnr)+O(\Gnr^{-2})$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{Proof of Theorem~\ref{thm:kirchhoff}}
+\label{app:thm2}
+
+\begin{proof}
+\emph{Step 1 (Proof of Eq.~\eqref{eq:thm2a}).} If $e(\xi)=\alpha(\xi)$, Eq.~\eqref{eq:thm2a} is trivial. Assume first $e(\xi) < \alpha(\xi) \le 1$, so $1-e(\xi) = \|S^\dagger\xi^*\|^2 > 0$. Set $\eta := S^\dagger\xi^*/\|S^\dagger\xi^*\| \in \mathcal{H}$ and $P := SS^\dagger$ ($0\preceq P\preceq I$). Since $\xi^T = (\xi^*)^\dagger$,
+\begin{equation*}
+\xi^T(S - S^T)\eta = \frac{(\xi^*)^\dagger SS^\dagger\xi^* - (S\xi)^T(S^\dagger\xi^*)}{\sqrt{1-e(\xi)}} \implies \big|\xi^T(S-S^T)\eta\big| \ge \sqrt{1-e(\xi)} - \sqrt{1-\alpha(\xi)} > 0,
+\end{equation*}
+by Cauchy--Schwarz $|(S\xi)^T(S^\dagger\xi^*)| \le \sqrt{1-\alpha(\xi)}\sqrt{1-e(\xi)}$. Meanwhile, $\xi^\dagger(I-S^\dagger S)\xi = \alpha(\xi)$, and
+\begin{equation*}
+\eta^\dagger(I-S^\dagger S)\eta = \frac{(\xi^*)^\dagger(P - P^2)\xi^*}{1-e(\xi)} \le \frac{(1-e(\xi)) - (1-e(\xi))^2}{1-e(\xi)} = e(\xi),
+\end{equation*}
+using $\|P\xi^*\|^2 \ge ((\xi^*)^\dagger P\xi^*)^2 = (1-e(\xi))^2$. Substituting both bounds into Eq.~\eqref{eq:thm1a} of Theorem~\ref{thm:master} gives $\sqrt{1-e(\xi)}-\sqrt{1-\alpha(\xi)} \le \Gnr\sqrt{\alpha(\xi)e(\xi)}$. If $e(\xi) > \alpha(\xi)$, apply the same step to $\widetilde{\mathcal{M}}$ (which swaps $\alpha\leftrightarrow e$ at fixed $\Gnr$). Setting $b = \arsech\sqrt{\alpha}$ and $c = \arsech\sqrt{e}$ transforms Eq.~\eqref{eq:thm2a} via $(\tanh c - \tanh b)/(\sech c\sech b) = \sinh(c-b)$ into $|c-b|\le \arsinh\Gnr$.
+
+\emph{Step 2 (Exact maximization and attainment of $\Dmax$).} Set $x := \sqrt{1-e}$, $y := \sqrt{1-\alpha}$ ($0\le y \le x \le 1$), maximizing $\alpha - e = x^2 - y^2$ subject to $F(x,y) := (x-y)^2 - \Gnr^2(1-x^2)(1-y^2) \le 0$. Along $F=0$ at $y=0$, $x = \Gnr/\sqrt{1+\Gnr^2}$ and $\frac{d(x^2-y^2)}{dy}\big|_{y=0} = 2x/(1+\Gnr^2) > 0$, so the maximum lies strictly inside $0 < y < x < 1$ on $F=0$. The Lagrange optimality condition $x\partial_y F + y\partial_x F = 0$, upon substituting $\Gnr^2 = (x-y)^2/[(1-x^2)(1-y^2)]$, factors identically as
+\begin{equation*}
+\frac{-2(x-y)^2(xy-1)(x^2+xy+y^2-1)}{(1-x^2)(1-y^2)} = 0 \implies x^2 + xy + y^2 = 1.
+\end{equation*}
+Setting $p := xy \in (0,1/3)$ gives $(x-y)^2 = 1-3p$ and $(1-x^2)(1-y^2) = p(1+p)$, reducing $F=0$ to $\Gnr^2 p^2 + (\Gnr^2+3)p - 1 = 0$, whose unique positive root is $p_*(\Gnr)$ in Eq.~\eqref{eq:thm2_pstar}. Hence $x_*^2 - y_*^2 = \sqrt{(1+p_*)(1-3p_*)} = \Gnr(1+p_*)\sqrt{p_*} = \Dmax(\Gnr)$, and $1-\Dmax^2 = p_*(2+3p_*) > 0$ implies $\Dmax(\Gnr) < 1$ strictly. The hyperbolic form follows from $\alpha - e = \sech^2(b) - \sech^2(c)$ maximized at $c = b+\arsinh\Gnr$. For $S = \begin{psmallmatrix}0&y_*\\x_*&0\end{psmallmatrix}$, $Z = (I_2+S)(I_2-S)^{-1}$ has $\ReH Z$ diagonalized by the $45^\circ$ hybrid $Q$ with eigenvalues $\lambda_\pm = (1\pm x_*)(1\pm y_*)/(1-x_*y_*) > 0$, and $D Q^T Z Q D = I_2 + \Gnr J_2$ identically for $D = \operatorname{diag}(\lambda_+^{-1/2},\lambda_-^{-1/2})$.
+
+\emph{Step 3 (Relative difference and small bodies).} Since $\sqrt{1-\alpha}+\sqrt{1-e} \le 2$, Eq.~\eqref{eq:thm2a} implies $\frac{1}{2}|e-\alpha| \le |\sqrt{1-\alpha}-\sqrt{1-e}| \le \Gnr\sqrt{\alpha e}$; squaring yields $(e-\alpha)^2 \le \Gnr^2[(e+\alpha)^2 - (e-\alpha)^2]$, proving Eqs.~\eqref{eq:thm2c}--\eqref{eq:thm2d}. For an arbitrary bounded electrically small purely electric body $\Omega\subset B_R$ with fixed bounded strictly passive $\chi$ ($\ImH\chi \succeq c_0 I_3 > 0$, ensuring uniform invertibility of $I - G_{\mathrm{qs}}\chi$ on $L^2(\Omega;\mathbb{C}^3)$ as $R\to 0$), expand the volume-integral equation $\mathbf{E}_{\mathrm{tot}} = (I - G_0(k_0)\chi)^{-1}\mathbf{E}_{\mathrm{inc}} = \chi^{-1}T\mathbf{E}_{\mathrm{inc}}$ (with polarization operator $T := \chi(I - G_0(k_0)\chi)^{-1}$) using the incident phase $e^{ik_0\hat{\mathbf{n}}\cdot\mathbf{r}} = 1 + ik_0\hat{\mathbf{n}}\cdot\mathbf{r} + O((k_0 R)^2)$ on $|\mathbf{r}|\le R$ and the symmetric Green-operator expansion $G_0(k_0) = G_{\mathrm{qs}} + O(k_0^2 R^2) + i\frac{k_0^3}{6\pi}\mathbf{1}\otimes\mathbf{1}^T + O(k_0^4 R^4)$ in operator norm on $L^2(\Omega;\mathbb{C}^3)$, where $G_{\mathrm{qs}} = G_{\mathrm{qs}}^T$ is real symmetric and $(\operatorname{Re} G_0(k_0))^T = \operatorname{Re} G_0(k_0)$. The quasistatic polarization operator $T_{\mathrm{qs}} := \chi(I - G_{\mathrm{qs}}\chi)^{-1}$ satisfies $\widetilde{T}_{\mathrm{qs}} = T_{\mathrm{qs}}^T$ under $\chi\mapsto\chi^T$, so the effective static dipole tensor $\boldsymbol{\alpha}_e^{\mathrm{SI}} = \varepsilon_0\int_\Omega\int_\Omega T_{\mathrm{qs}}(\mathbf{r},\mathbf{r}')\,d^3\mathbf{r}\,d^3\mathbf{r}' = O(\varepsilon_0 V)$ obeys $\widetilde{\boldsymbol{\alpha}}_e^{\mathrm{SI}} = (\boldsymbol{\alpha}_e^{\mathrm{SI}})^T$. With $W := \ImH(-\chi^{-1}) = \chi^{-1}(\ImH\chi)(\chi^\dagger)^{-1} \succ 0$ (Eq.~\eqref{eq:nonnormal} below), the exact volume dissipation cross section is $\sigma_{\mathrm{abs}} = k_0\langle\mathbf{E}_{\mathrm{tot}}, (\ImH\chi)\mathbf{E}_{\mathrm{tot}}\rangle = k_0\langle\mathbf{E}_{\mathrm{inc}}, T^\dagger W T\mathbf{E}_{\mathrm{inc}}\rangle$ (for a radiation-dressed electric dipole $\boldsymbol{\alpha}_{e,\mathrm{dyn}}^{\mathrm{SI}} := ((\boldsymbol{\alpha}_e^{\mathrm{SI}})^{-1} - i\frac{k_0^3}{6\pi\varepsilon_0}I_3)^{-1}$, this yields the strictly nonnegative optical-theorem form $\sigma_{\mathrm{abs}}^{\mathrm{dip}} = \frac{\omega}{c\varepsilon_0}\hat{\mathbf{e}}^\dagger(\ImH\boldsymbol{\alpha}_{e,\mathrm{dyn}}^{\mathrm{SI}})\hat{\mathbf{e}} - \frac{k_0^4}{6\pi\varepsilon_0^2}\|\boldsymbol{\alpha}_{e,\mathrm{dyn}}^{\mathrm{SI}}\hat{\mathbf{e}}\|^2 = \frac{\omega}{c\varepsilon_0}\hat{\mathbf{e}}^\dagger(\ImH\boldsymbol{\alpha}_e^{\mathrm{SI}})\hat{\mathbf{e}} + \frac{k_0^4}{6\pi\varepsilon_0^2}[\hat{\mathbf{e}}^\dagger\ReH((\boldsymbol{\alpha}_e^{\mathrm{SI}})^2)\hat{\mathbf{e}} - \|\boldsymbol{\alpha}_e^{\mathrm{SI}}\hat{\mathbf{e}}\|^2] + O(k_0^7 V^3)$), and replacing $\chi\mapsto\chi^T$ yields $\sigma_{\mathrm{em}}$. 
+
+For real linear polarization $\hat{\mathbf{e}}\in\mathbb{R}^3$, both the leading $O(k_0 V)$ term $\hat{\mathbf{e}}^T\ImH(\boldsymbol{\alpha}_e^{\mathrm{SI}})\hat{\mathbf{e}}$ and the symmetric quadratic term $\hat{\mathbf{e}}^T\ReH((\boldsymbol{\alpha}_e^{\mathrm{SI}})^2)\hat{\mathbf{e}}$ cancel identically under $\boldsymbol{\alpha}_e^{\mathrm{SI}}\mapsto(\boldsymbol{\alpha}_e^{\mathrm{SI}})^T$ (as does the real-symmetric $O(k_0^2 R^2)$ correction to $\operatorname{Re} G_0$ in the single-dipole term), while the first-order incident phase gradient $i k_0\hat{\mathbf{n}}\cdot\mathbf{r}$ couples to the antisymmetric part of $T_{\mathrm{qs}}$ to enter at $O(k_0^2 R V)$ (multipole/electric--magnetic retardation) and anisotropic dipole radiation reaction enters at $O(k_0^4 V^2)$ via $-\frac{k_0^4}{6\pi\varepsilon_0^2}(\|(\boldsymbol{\alpha}_e^{\mathrm{SI}})^T\hat{\mathbf{e}}\|^2 - \|\boldsymbol{\alpha}_e^{\mathrm{SI}}\hat{\mathbf{e}}\|^2)$. 
+
+By contrast, for circular polarization $\hat{\mathbf{e}}_\pm = (\hat{\mathbf{u}}\pm i\hat{\mathbf{v}})/\sqrt{2}$, setting $A := \boldsymbol{\alpha}_e^{\mathrm{SI}} - (\boldsymbol{\alpha}_e^{\mathrm{SI}})^T$ gives $\hat{\mathbf{e}}_\pm^\dagger A\hat{\mathbf{e}}_\pm = \pm i A_{uv}$ and hence $\sigma_{\mathrm{em}}^{(1)} - \sigma_{\mathrm{abs}}^{(1)} = -\frac{\omega}{c\varepsilon_0}\hat{\mathbf{e}}_\pm^\dagger\ImH(A)\hat{\mathbf{e}}_\pm = \mp\frac{\omega}{c\varepsilon_0}\operatorname{Re}(A_{uv})$, which can survive at leading $O(k_0 V)$ order and approaches equality in Eq.~\eqref{eq:thm2d} as $k_0 R\to 0$ on the Fr\"ohlich-detuned Rayleigh Drude sphere proved in Theorem~\ref{thm:torque}(1).
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{Proof of Theorem~\ref{thm:rht}}
+\label{app:thm3}
+
+\begin{proof}
+\emph{Step 1 (Proof of the singular-value bound~\eqref{eq:thm3_vmr}).} For any strictly passive invertible $\chi\in\mathbb{C}^{3\times 3}$ (even non-normal and nonreciprocal),
+\begin{equation}\label{eq:nonnormal}
+\chi^{-1}(\ImH\chi)(\chi^\dagger)^{-1} = \frac{1}{2i}\big((\chi^\dagger)^{-1} - \chi^{-1}\big) = (\chi^\dagger)^{-1}(\ImH\chi)\chi^{-1} = \ImH(-\chi^{-1}) =: W \succ 0.
+\end{equation}
+With $\zeta_j := \zeta_{\mathrm{mat}}(\chi_j) = \|W_j^{-1}\|_{\op}$, we have $\|W_j^{-1/2}\|_{\op} = \sqrt{\zeta_j}$. The isolated-body $T$-operator $T_j := \chi_j(I - G_{0,jj}\chi_j)^{-1} = (\chi_j^{-1}-G_{0,jj})^{-1}$ obeys $\ImH(T_j) = T_j^\dagger(W_j + \ImH G_{0,jj})T_j \succeq T_j^\dagger W_j T_j$ by applying Eq.~\eqref{eq:nonnormal} to $T_j^{-1}$ (without $T_j = T_j^T$); thus for any $z$, $\|W_1^{1/2}T_1 z\|^2 \le \operatorname{Im}\langle z, T_1 z\rangle = \operatorname{Im}\langle W_1^{-1/2}z, W_1^{1/2}T_1 z\rangle \le \|W_1^{-1/2}z\|\,\|W_1^{1/2}T_1 z\|$, proving $\|W_1^{1/2}T_1\|_{\op} \le \|W_1^{-1/2}\|_{\op} = \sqrt{\zeta_1}$. 
+
+Next, form the full $T$-operator $T_{\mathrm{full}} := \chi(I - G_0\chi)^{-1} = \chi + \chi G\chi$ and the dimensionless operator $U := W^{1/2}T_{\mathrm{full}}W^{1/2}$ on $\mathcal{V}_1\oplus\mathcal{V}_2$. Because $U^{-1} = W^{-1/2}(\chi^{-1}-G_0)W^{-1/2}$ obeys $\ImH(-U^{-1}) = I + W^{-1/2}(\ImH G_0)W^{-1/2} \succeq I$, applying Eq.~\eqref{eq:nonnormal} to $U^{-1}$ yields $\ImH U \succeq U^\dagger U$ (without reciprocity). Block-diagonality of $\chi$ gives $G_{12} = \chi_1^{-1}T_{\mathrm{full},12}\chi_2^{-1}$, so Eq.~\eqref{eq:nonnormal} yields $\tau_{2\to 1} = 4\Tr(U_{12}^\dagger U_{12}) = 4\sum_{n=1}^\infty s_n(U_{12})^2$, where $s_1(U_{12})\ge s_2(U_{12})\ge\dots$ are the singular values of the compact Hilbert--Schmidt block $U_{12}$. 
+
+For any unit $v\in\mathcal{V}_2$, set $(a,b) := U(0,v)^T = (U_{12}v, U_{22}v)$; passivity $\ImH U \succeq U^\dagger U$ implies $\|a\|^2 + \|b\|^2 \le \operatorname{Im}\langle v,b\rangle \le \|b\|$. Meanwhile, the $(1,2)$ block of $(\chi^{-1}-G_0)T_{\mathrm{full}} = I$ gives $T_{\mathrm{full},12} = T_1 G_{0,12} T_{\mathrm{full},22}$, hence the exact factorization $a = (W_1^{1/2}T_1)G_{0,12}W_2^{-1/2}b$. Let $G_{0,12} = \sum_{k=1}^\infty g_k \psi_k\phi_k^\dagger$ be the Schmidt decomposition of $G_{0,12}$ ($g_1\ge g_2\ge\dots\ge 0$). For each $n\ge 1$, the subspace $\mathcal{S}_n := \{v\in\mathcal{V}_2 : \langle\phi_k, W_2^{-1/2}U_{22}v\rangle = 0\;\forall\,1\le k\le n-1\}$ has $\operatorname{codim}(\mathcal{S}_n)\le n-1$, and every unit $v\in\mathcal{S}_n$ obeys
+\begin{equation*}
+\|a\| \le \|W_1^{1/2}T_1\|_{\op}\,g_n\,\|W_2^{-1/2}\|_{\op}\,\|b\| \le \kappa_n\|b\|, \qquad \kappa_n := \sqrt{\zeta_1\zeta_2}\,g_n.
+\end{equation*}
+Writing $\|a\| = r\|b\|$ ($0\le r\le \kappa_n$), the passivity constraint $(1+r^2)\|b\|^2\le\|b\|$ forces $\|b\|\le(1+r^2)^{-1}$ and $4\|a\|^2 \le 4r^2/(1+r^2)^2$, whose maximized envelope over $r\in[0,\kappa_n]$ equals $4\kappa_n^2/(1+\kappa_n^2)^2$ for $\kappa_n < 1$ and saturates at $1$ for $\kappa_n \ge 1$. By the Courant--Fischer min--max theorem for compact operators, $4 s_n(U_{12})^2 \le \max_{v\in\mathcal{S}_n,\|v\|=1} 4\|a\|^2$ is bounded by the $n$-th summand of Eq.~\eqref{eq:thm3_vmr}, generalizing Refs.~\cite{Molesky2020,Venkataram2020} without reciprocity. Summing over $n\ge 1$ proves Eq.~\eqref{eq:thm3_vmr} for $\tau_{2\to 1}$; applying the same proof to $\widetilde{\chi}_j = \chi_j^T$ (which preserves $\zeta_{\mathrm{mat}}$) bounds $\tau_{1\to 2}$. Direct evaluation of $|\chi_\pm|^2/\operatorname{Im}\chi_\pm$ for $\chi_\pm = (\varepsilon_\infty - 1) - \omega_p^2/[\omega(\omega\pm\omega_c+i\gamma)]$ proves Eq.~\eqref{eq:thm3_drude}.
+
+\emph{Step 2 (Two bodies).} At global thermal equilibrium ($T_0=T_1=T_2$), the nonreciprocal many-body nodal conservation law~\cite{ZhuGuoFan2018,GuoFan2020} enforces row-sum $=$ column-sum detailed balance: $\tau_{1\to 2}+\tau_{1\to 0} = \tau_{2\to 1}+\tau_{0\to 1}$ and $\tau_{2\to 1}+\tau_{2\to 0} = \tau_{1\to 2}+\tau_{0\to 2}$. Hence $\tau_{1\to 2}-\tau_{2\to 1} = \tau_{0\to 1}-\tau_{1\to 0} = \tau_{2\to 0}-\tau_{0\to 2}$. Non-negativity $\tau_{i\to j}\ge 0$ immediately yields Eq.~\eqref{eq:thm3_2body}.
+
+\emph{Step 3 (Three bodies).} From $(I - G_0\chi)G = G_0$ and $G^T(I - \chi^T G_0) = G_0$ ($G_0 = G_0^T$), subtracting yields the exact resolvent identity $G - G^T = G(\chi - \chi^T)G^T$ (without inverting $G_0$), whose $(A,B)$ block is $G_{AB} - G_{BA}^T = \sum_{D\in\{A,B,C\}} G_{AD}(\chi_D - \chi_D^T)G_{BD}^T$. When $V_A=V_A^T$ and $V_B=V_B^T$, $\tau_{B\to A} = 4\|V_A^{1/2}G_{AB}V_B^{1/2}\|_F^2$ and $\tau_{A\to B} = 4\|V_A^{1/2}G_{BA}^T V_B^{1/2}\|_F^2$. By the reverse triangle inequality in the Hilbert--Schmidt norm $\|\cdot\|_F$ and submultiplicativity~\cite{HornJohnson2012},
+\begin{multline*}
+\big|\sqrt{\tau_{B\to A}} - \sqrt{\tau_{A\to B}}\big|
+\le 2\sum_{D\in\{A,B,C\}}\Big\|V_A^{1/2}G_{AD}V_D^{1/2}\cdot\big(V_D^{-1/2}(\chi_D-\chi_D^T)(V_D^T)^{-1/2}\big) \\
+\cdot (V_D^T)^{1/2}G_{BD}^T V_B^{1/2}\Big\|_F.
+\end{multline*}
+The middle operator norm is bounded by $2\Gamma_{\NR,D}$ by transpose invariance $\Gnr(\chi_D^T) = \Gnr(\chi_D)$ (Appendix~\ref{app:transpose}). For $D=C$, the inequality $\|XMY\|_F \le \|M\|_{\op}\|X\|_F\|Y\|_F$ gives
+\[
+2(2\Gamma_{\NR,C})\big(\tfrac{1}{2}\sqrt{\tau_{C\to A}}\big)\big(\tfrac{1}{2}\sqrt{\tau_{C\to B}}\big) = \Gamma_{\NR,C}\sqrt{\tau_{C\to A}\tau_{C\to B}}.
+\] For $D=A$, passivity $\ImH(G_{AA}) \succeq G_{AA}V_A G_{AA}^\dagger$ implies $\|V_A^{1/2}G_{AA}V_A^{1/2}\|_{\op}\le 1$, so submultiplicativity $\|XMY\|_F \le \|X\|_{\op}\|M\|_{\op}\|Y\|_F$ gives $2\Gamma_{\NR,A}\sqrt{\tau_{A\to B}}$; symmetrically $D=B$ yields $2\Gamma_{\NR,B}\sqrt{\tau_{B\to A}}$, proving Eqs.~\eqref{eq:thm3_3body_gen}--\eqref{eq:thm3_3body}.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{Proof of Theorem~\ref{thm:broadband}}
+\label{app:thm4}
+
+\begin{proof}
+\emph{Part 1.} By Eq.~\eqref{eq:thm2c} of Theorem~\ref{thm:kirchhoff} and monotonicity of $\Gamma\mapsto\Gamma/\sqrt{1+\Gamma^2}$, $|e-\alpha| \le \frac{\overline{\Gamma}_{\NR}}{\sqrt{1+\overline{\Gamma}_{\NR}^2}}(e+\alpha)$ pointwise in $\lambda$. For linear polarization $\mathrm{pol}\in\{\mathrm{TE},\mathrm{TM}\}$, multi-channel passivity gives $\alpha(\theta,\lambda) \le 1 - |r_{0,+}(\theta,\lambda)|^2$ and $e(\theta,\lambda) \le 1 - |r_{0,-}(-\theta,\lambda)|^2$. Using the sharp elementary inequality $1 - u^2 = 1 - e^{-2|\ln u|} \le 2|\ln u|$ for $u\in(0,1]$,
+\begin{equation*}
+\int_0^\infty |e - \alpha|\,d\lambda \le 2\,\frac{\overline{\Gamma}_{\NR}}{\sqrt{1+\overline{\Gamma}_{\NR}^2}}\int_0^\infty \Big(\big|\ln|r_{0,+}(\theta,\lambda)|\big| + \big|\ln|r_{0,-}(-\theta,\lambda)|\big|\Big)\,d\lambda.
+\end{equation*}
+Rozanov's causal sum rule~\cite{Rozanov2000} relies solely on bounded analyticity $|r_{0,\pm}|\le 1$ in $\mathbb{C}_+$, reality symmetry, boundary regularity at $\omega=0$, and the static expansion~\eqref{eq:thm4_static}---with no reciprocity hypothesis---giving $\int_0^\infty |\ln|r_{0,\pm}||\,d\lambda \le 2\pi^2\mu_{s,\mathrm{eff}}(\pm\theta) d f_{\mathrm{pol}}(\theta) \le 2\pi^2\mu_s d f_{\mathrm{pol}}(\theta)$ for each channel (extending original normal-incidence Rozanov~\cite{Rozanov2000} to oblique angles via $f_{\mathrm{pol}}(\theta)$). Summing both channels proves Eq.~\eqref{eq:thm4_rozanov}. 
+
+For circular polarization at normal incidence on a Faraday slab, $r_+(\omega)$ and $r_-(\omega)$ satisfy the helicity-swapping reality relation $r_+(-\omega^*) = r_-(\omega)^*$; hence the scalar product $P(\omega) := r_+(\omega) r_-(\omega)$ is bounded analytic ($|P|\le 1$) in $\mathbb{C}_+$, satisfies exact scalar reality symmetry $P(-\omega^*) = P(\omega)^*$, and expands as $P(\omega) = 1 + 4i(\omega/c)\mu_{s,\mathrm{eff}} d + o(\omega)$. Applying Rozanov's scalar sum rule to $P(\omega)$ yields $\int_0^\infty (|\ln|r_+|| + |\ln|r_-||)\,d\lambda = \int_0^\infty |\ln|P||\,d\lambda \le 4\pi^2\mu_{s,\mathrm{eff}} d$, giving the identical bound Eq.~\eqref{eq:thm4_rozanov} with $f_{\mathrm{circ}}(0)=1$. 
+
+For an idealized insulating magnetic Weyl semimetal with relative permittivity $\varepsilon_{xx}/\varepsilon_0 = \varepsilon_s \ge 1$ and $\varepsilon_{xz}/\varepsilon_0 = i\tilde{\sigma}_H/\omega$ ($\tilde{\sigma}_H := \sigma_H/\varepsilon_0$) in Voigt TM geometry, as $\omega\to 0^+$ the slab wavenumber $k_z \to i\kappa$ ($\kappa = \sqrt{\mu_s}|\tilde{\sigma}_H|/(c\sqrt{\varepsilon_s}) > 0$) yields $Z_s/(Z_0\omega) \to -i(\mu_{s,\mathrm{eff}}(\pm\theta) d/c)$ with $\mu_{s,\mathrm{eff}}(\pm\theta)/\mu_s = \frac{(1-s^2)\tanh u}{u(1\mp s\tanh u)}$ where $u = \kappa d > 0$ and $s = \mathrm{sgn}(\tilde{\sigma}_H)\sin\theta/\sqrt{\mu_s\varepsilon_s}\in(-1,1)$; maximizing over $s\in(-1,1)$ at $|s_*| = \tanh(u/2)$ proves $\mu_{s,\mathrm{eff}}(\pm\theta)/\mu_s \le \frac{\tanh(u/2)}{u/2} < 1$ for both incidence directions.
+
+\emph{Part 2.} For a bounded scatterer $\Omega\subset B_R$, consider the unit-amplitude RMS incident plane wave $\mathbf{E}_{\mathrm{inc}}(\mathbf{r}) = \hat{\mathbf{e}}e^{ik_0\hat{\mathbf{n}}\cdot\mathbf{r}}$ carrying RMS irradiance $I_0 = 1/Z_0$ ($\mathrm{W\,m^{-2}}$). Its vector-spherical-wave partial sums $\mathbf{E}_{\mathrm{inc}}^{(L)}$ (with finite-order power-normalized incoming channel vector $c_L \in \mathcal{H}$, carrying total incoming power $\|c_L\|^2$) converge strongly in $H(\mathrm{curl};B_R)$ to $\mathbf{E}_{\mathrm{inc}}$ as $L\to\infty$. By the assumed continuous dependence of the weak interior Maxwell solution map on incident fields in $H(\mathrm{curl};B_R)$, the total interior fields $\Psi_{\mathrm{tot}}^{(L)} := (\mathbf{E}_{\mathrm{tot}}^{(L)},\mathbf{H}_{\mathrm{tot}}^{(L)})^T$ excited by $\mathbf{E}_{\mathrm{inc}}^{(L)}$ converge strongly in $H(\mathrm{curl};B_R)^2$, so the normalized Poynting dissipation $I_0^{-1}c_L^\dagger(I-S^\dagger S)c_L = I_0^{-1}\omega\int_{B_R}\Psi_{\mathrm{tot}}^{(L)\dagger}(\ImH\mathcal{M})\Psi_{\mathrm{tot}}^{(L)}\,d^3\mathbf{r}$ converges to $\sigma_{\mathrm{abs}}(\hat{\mathbf{n}},\hat{\mathbf{e}},\lambda) < \infty$, and identically for $\widetilde{\mathcal{M}}$ to $\sigma_{\mathrm{em}}(\hat{\mathbf{n}},\hat{\mathbf{e}},\lambda) < \infty$. Applying Eq.~\eqref{eq:thm2c} of Theorem~\ref{thm:kirchhoff} to the unit vector $\hat{c}_L = c_L/\|c_L\|$, multiplying by $I_0^{-1}\|c_L\|^2$, and passing to $L\to\infty$ yields $|\sigma_{\mathrm{em}}(\lambda) - \sigma_{\mathrm{abs}}(\lambda)| \le \frac{\overline{\Gamma}_{\NR}}{\sqrt{1+\overline{\Gamma}_{\NR}^2}}(\sigma_{\mathrm{em}}(\lambda)+\sigma_{\mathrm{abs}}(\lambda))$. Since $\sigma_{\mathrm{abs}} \le \sigma_{\mathrm{ext}}(\mathcal{M})$ and $\sigma_{\mathrm{em}} \le \sigma_{\mathrm{ext}}(\widetilde{\mathcal{M}})$, we evaluate each integrated extinction via Cauchy's theorem on the indented upper semicircle in $\overline{\mathbb{C}_+}$~\cite{Purcell1969,Sohl2007} (no reciprocity required). 
+
+In the long-wavelength limit $\omega\to 0$, the uniform incident fields $\mathbf{E}_0 = \hat{\mathbf{e}}$, $\mathbf{H}_0 = Z_0^{-1}\hat{\mathbf{h}}$ induce static dipole moments $(\mathbf{p},\mathbf{m}) = \boldsymbol{\alpha}^{\mathrm{stat}}(\hat{\mathbf{e}}, Z_0^{-1}\hat{\mathbf{h}})$ whose leading far-field forward electric field is $\mathbf{E}_{\mathrm{sca}}(r\hat{\mathbf{n}}) \sim \frac{e^{ik_0 r}}{r}\frac{\omega^2}{4\pi c^2}[\varepsilon_0^{-1}(\hat{\mathbf{n}}\times\mathbf{p})\times\hat{\mathbf{n}} - Z_0\hat{\mathbf{n}}\times\mathbf{m}]$; projecting onto $\hat{\mathbf{e}}$ (using $-\hat{\mathbf{e}}\cdot(\hat{\mathbf{n}}\times\mathbf{m}) = (\hat{\mathbf{n}}\times\hat{\mathbf{e}})\cdot\mathbf{m} = \hat{\mathbf{h}}\cdot\mathbf{m}$ and $c\mu_0 = Z_0$) identifies $\lim_{\omega\to 0}\frac{4\pi c^2 f(\hat{\mathbf{n}},\hat{\mathbf{e}},\omega)}{\omega^2} = \hat{\mathbf{e}}^T\boldsymbol{\gamma}_e\hat{\mathbf{e}} + \hat{\mathbf{h}}^T\boldsymbol{\gamma}_m\hat{\mathbf{h}} + \hat{\mathbf{e}}^T\boldsymbol{\gamma}_{eh}\hat{\mathbf{h}} + \hat{\mathbf{h}}^T\boldsymbol{\gamma}_{he}\hat{\mathbf{e}} = (\hat{\mathbf{e}},\hat{\mathbf{h}})^T\boldsymbol{\gamma}^{\mathrm{stat}}(\hat{\mathbf{e}},\hat{\mathbf{h}})$, where $\boldsymbol{\gamma}_{eh} = c\,\boldsymbol{\alpha}_{eh}^{\mathrm{SI}}$ and $\boldsymbol{\gamma}_{he} = Z_0\,\boldsymbol{\alpha}_{he}^{\mathrm{SI}}$ (in $\mathrm{m}^3$) are any static magnetoelectric (Tellegen) cross-polarizability blocks. By the Optical Theorem $\sigma_{\mathrm{ext}}(\omega) = \frac{4\pi}{k_0}\operatorname{Im}f(\omega)$, the assumed $\overline{\mathbb{C}_+}$ analyticity, continuity of $f(\omega)/\omega^2$ up to $\omega=0$ with $L^1$ real-axis boundary limits, reality symmetry, and uniform decay $f(\omega)/\omega^2 \to 0$ as $|\omega|\to\infty$ justify passing the indented semicircle contour to the real axis~\cite{Sohl2007}, yielding $\int_0^\infty \sigma_{\mathrm{ext}}(\mathcal{M},\lambda)\,d\lambda = 8\pi^2 c^2\int_0^\infty \frac{\operatorname{Im}f(\omega)}{\omega^3}\,d\omega = 4\pi^3 c^2\lim_{\omega\to 0}\frac{f(\omega)}{\omega^2} = \pi^2(\hat{\mathbf{e}},\hat{\mathbf{h}})^T\boldsymbol{\gamma}^{\mathrm{stat}}(\hat{\mathbf{e}},\hat{\mathbf{h}})$. 
+
+Moreover, for the transposed medium $\widetilde{\mathcal{M}} = J_6\mathcal{M}^T J_6$, finite-frequency Lorentz reciprocity $S(\widetilde{\mathcal{M}}) = S(\mathcal{M})^T$ (Section~\ref{sec:framework}) equates the forward scattering amplitude of $\widetilde{\mathcal{M}}$ for $(\hat{\mathbf{n}},\hat{\mathbf{e}},\hat{\mathbf{h}})$ identically to the forward scattering amplitude of $\mathcal{M}$ for the counter-propagating wave $(-\hat{\mathbf{n}},\hat{\mathbf{e}},-\hat{\mathbf{h}})$: $\widetilde{f}(\hat{\mathbf{n}},\hat{\mathbf{e}},\omega) = f(-\hat{\mathbf{n}},\hat{\mathbf{e}},\omega)$ for every $\omega > 0$. Passing to $\omega\to 0$ immediately flips $\hat{\mathbf{h}}\mapsto -\hat{\mathbf{h}}$ (equivalently $\widetilde{\boldsymbol{\gamma}}^{\mathrm{stat}} = J_6(\boldsymbol{\gamma}^{\mathrm{stat}})^T J_6$, preserving $\hat{\mathbf{e}}^T\boldsymbol{\gamma}_e\hat{\mathbf{e}}$ and $\hat{\mathbf{h}}^T\boldsymbol{\gamma}_m\hat{\mathbf{h}}$ while negating $\hat{\mathbf{e}}^T\boldsymbol{\gamma}_{eh}\hat{\mathbf{h}} + \hat{\mathbf{h}}^T\boldsymbol{\gamma}_{he}\hat{\mathbf{e}}$). Consequently, any static Tellegen cross-coupling cancels \emph{identically} upon summing $\int_0^\infty\sigma_{\mathrm{ext}}(\mathcal{M},\lambda)\,d\lambda + \int_0^\infty\sigma_{\mathrm{ext}}(\widetilde{\mathcal{M}},\lambda)\,d\lambda = 2\pi^2(\hat{\mathbf{e}}^T\boldsymbol{\gamma}_e\hat{\mathbf{e}} + \hat{\mathbf{h}}^T\boldsymbol{\gamma}_m\hat{\mathbf{h}})$, proving Eq.~\eqref{eq:thm4_purcell} without excluding static Tellegen couplings.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{Proof of Theorem~\ref{thm:torque}}
+\label{app:thm5}
+
+\begin{proof}
+\emph{Part 1.} Fix $m\ge 1$ and work in the real-azimuthal time-reversal basis $(\cos m\phi,\sin m\phi)$ where Theorems~\ref{thm:master}--\ref{thm:kirchhoff} hold. For each subchannel $\nu$, the complex unit state $\xi_{+,\nu} = \frac{1}{\sqrt{2}}(e_{\cos,\nu}+i e_{\sin,\nu})$ represents the incoming $+m$ mode and $\xi_{+,\nu}^* = \xi_{-,\nu}$ the $-m$ mode. Since $[S,J_z]=0$, $\alpha(\xi_{+,\nu}) = \alpha_{+m,\nu} = (I-(S^{(+m)})^\dagger S^{(+m)})_{\nu\nu}$ while $e(\xi_{+,\nu}) = e_{-m,\nu} = (I - S^{(-m)}(S^{(-m)})^\dagger)_{\nu\nu}$. Eq.~\eqref{eq:thm2c} of Theorem~\ref{thm:kirchhoff} gives $|\alpha_{+m,\nu} - e_{-m,\nu}| \le \frac{\Gnr}{\sqrt{1+\Gnr^2}}(\alpha_{+m,\nu}+e_{-m,\nu})$. Writing $S^{(+m)} = I + T^{(+m)}$ with $T^{(+m)}$ Hilbert--Schmidt and both defects trace-class, we have $(I - (S^{(+m)})^\dagger S^{(+m)}) - (I - S^{(+m)}(S^{(+m)})^\dagger) = T^{(+m)}(T^{(+m)})^\dagger - (T^{(+m)})^\dagger T^{(+m)}$, which is trace-class with identically zero trace ($\Tr(T^{(+m)}(T^{(+m)})^\dagger) = \Tr((T^{(+m)})^\dagger T^{(+m)}) = \|T^{(+m)}\|_{\mathrm{HS}}^2 < \infty$). Hence $\sum_\nu \alpha_{+m,\nu} = \sum_\nu e_{+m,\nu}$. Summing over $\nu$ and applying the triangle inequality yields
+\begin{align*}
+\Big|\sum_\nu e_{+m,\nu} - \sum_\nu e_{-m,\nu}\Big|
+&= \Big|\sum_\nu(\alpha_{+m,\nu} - e_{-m,\nu})\Big| \\
+&\le \frac{\Gnr}{\sqrt{1+\Gnr^2}}\sum_\nu(\alpha_{+m,\nu}+e_{-m,\nu})
+= \frac{\Gnr}{\sqrt{1+\Gnr^2}}\sum_\nu(e_{+m,\nu}+e_{-m,\nu}),
+\end{align*}
+proving Eq.~\eqref{eq:thm5a} unconditionally even under arbitrary TE--TM/radial coupling. Whenever $e_{+m,\nu}=\alpha_{+m,\nu}$, Eq.~\eqref{eq:thm2b} of Theorem~\ref{thm:kirchhoff} directly gives $|e_{+m,\nu}-e_{-m,\nu}|\le \Dmax(\Gnr)$. 
+
+For a Rayleigh magnetized Drude sphere under the circular convention of Section~\ref{sec:framework} ($\varepsilon_{xy} = i\varepsilon_a$, so $(\hat{\mathbf{x}}\pm i\hat{\mathbf{y}})/\sqrt{2}$ carries eigenvalue $\varepsilon_\mp$), the $m=\pm 1$ electric-dipole emissivities satisfy $e_{\pm 1} \propto \operatorname{Im}\frac{\varepsilon_\mp/\varepsilon_0 - 1}{\varepsilon_\mp/\varepsilon_0 + 2} \propto [(X \mp \mathrm{sgn}(\omega_c)\Gnr)^2 + 1]^{-1}$ with $X := [(\varepsilon_\infty+2)\omega^2 - \omega_p^2]/[(\varepsilon_\infty+2)\omega\gamma]$; at the unique positive root $\omega_* > 0$ of $X(\omega_*) = \sqrt{1+\Gnr^2}$, $|e_{+1}-e_{-1}|/(e_{+1}+e_{-1}) = 2X\Gnr/(X^2+\Gnr^2+1) = \Gnr/\sqrt{1+\Gnr^2}$ identically as $k_0 R \to 0$ (while magnetic-dipole and quadrupole contributions vanish at $O((k_0 R)^2)$ relative to the electric dipole).
+
+\emph{Part 2.} Applying Eqs.~\eqref{eq:thm2b}--\eqref{eq:thm2c} of Theorem~\ref{thm:kirchhoff} separately to the right-handed and left-handed circular channels $\xi_R, \xi_L$ and using $|\Delta_{\mathrm{spin}}| \le |e_R - \alpha_R| + |e_L - \alpha_L|$ yields Eq.~\eqref{eq:thm5b}.
+\end{proof}
+
+\section{Two Points of the Setting}\label{app:setting}
+
+\subsection{The Material Invariant of the Transposed Medium}\label{app:transpose}
+
+We show $\Gnr(\widetilde{\mathcal{M}}) = \Gnr(\mathcal{M})$ when $\Gnr$ is finite. Write $D := \ImH\mathcal{M}$. Then $\ker D \subseteq \ker\mathcal{N}$ forces $\ker D = \ker(J_6 D^T J_6)$, hence $\ker(D^T) = \ker(J_6 D J_6)$. So $D^T$ and $J_6 D J_6$ share the common range $\mathcal{R} := \operatorname{ran}(D^T) = J_6\operatorname{ran}(D)$, on which both are invertible, with inverses $Y_1 := (D^T|_{\mathcal{R}})^{-1}$ and $Y_2 := ((J_6 D J_6)|_{\mathcal{R}})^{-1}$. With $X := (J_6\mathcal{M}J_6 - \mathcal{M}^*)|_{\mathcal{R}}$, we have $\mathcal{N}J_6|_{\mathcal{R}} = X - 2i Y_1^{-1}$ and $J_6\mathcal{N}^\dagger|_{\mathcal{R}} = X - 2i Y_2^{-1}$. Hence $4\Gnr(\mathcal{M})^2 = \rho(P_1)$ and $4\Gnr(\widetilde{\mathcal{M}})^2 = \rho(P_2)$, where $\rho$ is the spectral radius, and where
+\[
+P_1 := (Y_1 X - 2iI)(Y_2 X - 2iI),\qquad P_2 := (X Y_2 - 2iI)(X Y_1 - 2iI)
+\]
+act on $\mathcal{R}$ and have as eigenvalues the squared singular values of the matrices inside the norm in~\eqref{eq:gamma_mp}, for $\mathcal{M}$ and for $\widetilde{\mathcal{M}}$. For an invertible perturbation $X_\epsilon := X + \epsilon I_{\mathcal{R}}$, the similarity $X_\epsilon P_1(X_\epsilon) X_\epsilon^{-1} = (X_\epsilon Y_1 - 2iI)(X_\epsilon Y_2 - 2iI)$ and $\operatorname{spec}(AB)=\operatorname{spec}(BA)$ give $\det(\lambda I - P_1(X_\epsilon)) = \det(\lambda I - P_2(X_\epsilon))$. Letting $\epsilon\to 0$ proves $\operatorname{spec}(P_1)=\operatorname{spec}(P_2)$, also when $X$ is singular.
+
+\subsection{Laterally Periodic Slabs}\label{app:periodic}
+
+For laterally periodic 3D slabs with unit cell $\Omega_{\mathrm{cell}} := U_{\mathrm{cell}}\times[-H,H]$ and Bloch wavevector $\mathbf{k}_\parallel$ away from Rayleigh--Wood grazing anomalies, and with $\mathbf{G}$ running over the reciprocal lattice vectors: at self-conjugate time-reversal-invariant momenta $\mathbf{k}_\parallel \equiv -\mathbf{k}_\parallel \pmod{\mathbf{G}}$ such as normal incidence $\mathbf{k}_\parallel = \mathbf{0}$, $\mathcal{H} = \mathcal{H}_{\mathbf{k}_\parallel}$ is a single space without double counting and single-cell identities hold directly.
+
+For non-self-conjugate $\mathbf{k}_\parallel \not\equiv -\mathbf{k}_\parallel \pmod{\mathbf{G}}$, we form the paired Bloch space $\mathcal{H} = \mathcal{H}_{+\mathbf{k}_\parallel}\oplus\mathcal{H}_{-\mathbf{k}_\parallel}$ in the time-reversal-paired basis (where the outgoing partner of an incoming $+\mathbf{k}_\parallel$ mode has lateral wavevector $-\mathbf{k}_\parallel$, so the paired scattering operator is block-off-diagonal $S = \begin{psmallmatrix}0 & S_{-\mathbf{k}_\parallel}\\ S_{+\mathbf{k}_\parallel} & 0\end{psmallmatrix}$ while the Poynting defect $I - S^\dagger S = (I - S_{+\mathbf{k}_\parallel}^\dagger S_{+\mathbf{k}_\parallel})\oplus(I - S_{-\mathbf{k}_\parallel}^\dagger S_{-\mathbf{k}_\parallel})$ is block-diagonal). 
+
+Rather than superposing $+\mathbf{k}_\parallel$ and $-\mathbf{k}_\parallel$ fields inside a single unit cell---which would introduce non-vanishing $e^{\pm 2i\mathbf{k}_\parallel\cdot\mathbf{r}_\parallel}$ cross-energy terms---we evaluate the single-cell Poynting balance \emph{sectorwise} on $\mathcal{H}_{+\mathbf{k}_\parallel}$ and $\mathcal{H}_{-\mathbf{k}_\parallel}$ separately, where each single-Bloch field $\Psi_{a_\pm}$ has strictly cell-periodic dissipation density $\Psi_{a_\pm}^\dagger(\ImH\mathcal{M})\Psi_{a_\pm}$, yielding $a_\pm^\dagger(I - S_{\pm\mathbf{k}_\parallel}^\dagger S_{\pm\mathbf{k}_\parallel})a_\pm = \omega\int_{\Omega_{\mathrm{cell}}}\Psi_{a_\pm}^\dagger(\ImH\mathcal{M})\Psi_{a_\pm}\,d^3\mathbf{r}$. 
+
+We then apply the single-cell Lorentz volume identity~\eqref{eq:lorentz_vol} solely to the cross-sector pairings $(a_+\in\mathcal{H}_{+\mathbf{k}_\parallel}, b_-\in\mathcal{H}_{-\mathbf{k}_\parallel})$---which exhaust the only nonzero blocks of $S - S^T = \begin{psmallmatrix}0 & S_{-\mathbf{k}_\parallel} - S_{+\mathbf{k}_\parallel}^T\\ S_{+\mathbf{k}_\parallel} - S_{-\mathbf{k}_\parallel}^T & 0\end{psmallmatrix}$---where opposite Bloch phases $e^{+i\mathbf{k}_\parallel\cdot\mathbf{r}_\parallel}e^{-i\mathbf{k}_\parallel\cdot\mathbf{r}_\parallel}=1$ cancel identically on $\partial U_{\mathrm{cell}}\times[-H,H]$, giving $S_{\widetilde{\mathcal{M}}}(+\mathbf{k}_\parallel)=S_{\mathcal{M}}(-\mathbf{k}_\parallel)^T$ and $b_-^T(S_{+\mathbf{k}_\parallel}-S_{-\mathbf{k}_\parallel}^T)a_+ = \frac{i\omega}{2}\int_{\Omega_{\mathrm{cell}}}\Psi_{b_-}^T\mathcal{N}\Psi_{a_+}\,d^3\mathbf{r}$; Cauchy--Schwarz on each cross-sector pair then recovers Eqs.~\eqref{eq:thm1a}--\eqref{eq:thm1c} and Theorem~\ref{thm:kirchhoff} verbatim on $\mathcal{H}_{+\mathbf{k}_\parallel}\oplus\mathcal{H}_{-\mathbf{k}_\parallel}$.
+
+\section{A Model Sphere for Figure~\ref{fig:broadband}(b)}\label{app:sphere}
+
+The sphere of radius $R$ and volume $V=\frac43\pi R^3$ in Figure~\ref{fig:broadband}(b) is described by a single uniform mode (a Galerkin approximation with one basis function). We define the model and prove that it obeys the bound shown in the figure. Here $\varepsilon_\infty=1$, $R=0.05\,\mu\mathrm{m}$, the plasma wavelength is $15\,\mu\mathrm m$, $\gamma/\omega_p=0.05$, and $z=k_0R$.
+
+\paragraph{Definition of the model} The double average $\frac1V\int_{B}\int_{B}G_0(\mathbf{r},\mathbf{r}')\,d^3\mathbf{r}\,d^3\mathbf{r}'$ of the $k_0^2$-normalized vacuum Green's function of Section~\ref{sec:thm3} over the ball $B$ is $g_{\mathrm{ball}}(k_0R)$ times the unit matrix, with
+\[
+g_{\mathrm{ball}}(z) = \frac{-z^3 + iz^2 + (iz^2 - 2z - i)e^{2iz} + i}{z^3},
+\]
+and the uniform mode has the form factor $F(z) := 3(\sin z - z\cos z)/z^3$ in a plane wave. With the susceptibilities $\chi_\pm(\omega)=-\omega_p^2/[\omega(\omega\pm\omega_c+i\gamma)]$, set
+\[
+\gamma_{e,\pm}(\omega) := \frac{V\chi_\pm(\omega)}{1 - g_{\mathrm{ball}}(k_0 R)\chi_\pm(\omega)},
+\qquad
+\sigma_{\mathrm{abs},\pm}^{\mathrm{Gal}}(\omega) = \frac{k_0 V F(k_0 R)^2 \operatorname{Im}\chi_\pm(\omega)}{|1 - g_{\mathrm{ball}}(k_0 R)\chi_\pm(\omega)|^2}\ge 0 .
+\]
+On the real axis,
+\[
+\operatorname{Im}g_{\mathrm{ball}}(x) = \frac{2(\sin x - x\cos x)^2}{x^3},
+\qquad
+\operatorname{Re}g_{\mathrm{ball}}(x) = \frac{-x^3 + (1-x^2)\sin(2x) - 2x\cos(2x)}{x^3}.
+\]
+In particular $\operatorname{Im}g_{\mathrm{ball}}(x)\ge0$ for $x>0$, and $0 \le F(x)^2 \le 1$. Therefore
+\begin{equation}\label{eq:sphere_major}
+\sigma_{\mathrm{abs},\pm}^{\mathrm{Gal}}(\omega) \le k_0 F(k_0 R)^2\operatorname{Im}\gamma_{e,\pm}(\omega) \le k_0\operatorname{Im}\gamma_{e,\pm}(\omega)\qquad(\omega>0).
+\end{equation}
+
+\paragraph{No poles in the upper half-plane} Set $w := \omega/\omega_p$, $w_c := \omega_c/\omega_p$, $\tilde{\gamma} := \gamma/\omega_p > 0$, $a := \omega_p R/c > 0$, and, for $s\in[0,1]$,
+\[
+D_s(w) := w(w \pm w_c + i\tilde{\gamma}) - \frac{1-s}{3} + s\,g_{\mathrm{ball}}(a w).
+\]
+The poles of $\gamma_{e,\pm}$ are the zeros of $D_1$. On the real axis, $\operatorname{Im}D_s(x) = x\tilde{\gamma} + s\operatorname{Im}g_{\mathrm{ball}}(ax)$ has the strict sign of $x\neq0$, and $D_s(0) = -1/3$. So $D_s$ has no real zeros for any $s\in[0,1]$. On the semicircle $|w| = R_0 = 50$ in $\overline{\mathbb{C}_+}$ we have $a = 2\pi\cdot0.05/15 \approx 0.02094$, hence $|a w| \approx 1.047 > 1$, and $|e^{2iaw}|\le 1$ gives $|g_{\mathrm{ball}}(aw)|\le 7 < R_0(R_0 - |w_c|)$, because $|w_c|=\Gnr\tilde\gamma\le0.25$ in Figure~\ref{fig:broadband}(b). So $D_s$ has no zeros there or farther out. For $s=0$, the equation $D_0(w)=0$ means $w\pm w_c + i\tilde{\gamma} - 1/(3w) = 0$, whose imaginary part $\operatorname{Im}w + \tilde{\gamma} + \operatorname{Im}w/(3|w|^2)$ is positive in $\mathbb{C}_+$. By continuity of the argument principle in $s\in[0,1]$, $D_1$ has no zeros in $\overline{\mathbb{C}_+}$.
+
+\paragraph{The bound} With a magnetic field, the two circular responses obey $\gamma_{e,+}(-\omega^*) = \gamma_{e,-}(\omega)^*$. We therefore use the sum $H(\omega) := \gamma_{e,+}(\omega) + \gamma_{e,-}(\omega)$, which satisfies $H(-\omega^*) = H(\omega)^*$, has the static value $H(0) = 8\pi R^3$, and tends to $0$ uniformly as $|\omega|\to\infty$ in $\overline{\mathbb{C}_+}$. The dispersion relation gives
+\[
+\int_0^\infty k_0\operatorname{Im}H(\omega)\,d\lambda = \pi^2 H(0) = 8\pi^3 R^3 .
+\]
+The relative difference of the two cross sections obeys the same ceiling as in Theorem~\ref{thm:kirchhoff}. To see this directly for the model, write $g=g_{\mathrm{ball}}(aw)$ for $w>0$. Then
+\[
+\sigma_{\mathrm{abs},\pm}^{\mathrm{Gal}}=\frac{k_0VF^2\,w\tilde\gamma}{|w(w\pm w_c+i\tilde\gamma)+g|^2},
+\qquad
+\frac{|\sigma_{\mathrm{abs},-}^{\mathrm{Gal}}-\sigma_{\mathrm{abs},+}^{\mathrm{Gal}}|}{\sigma_{\mathrm{abs},-}^{\mathrm{Gal}}+\sigma_{\mathrm{abs},+}^{\mathrm{Gal}}}
+=\frac{2|X|Y}{X^2+Y^2+1}\le\frac{Y}{\sqrt{1+Y^2}}\le\frac{\Gnr}{\sqrt{1+\Gnr^2}},
+\]
+where
+\[
+X:=\frac{w^2+\operatorname{Re}g}{w\tilde\gamma+\operatorname{Im}g},\qquad Y:=\frac{w|w_c|}{w\tilde\gamma+\operatorname{Im}g}\le\frac{|w_c|}{\tilde\gamma}=\Gnr .
+\]
+Together with~\eqref{eq:sphere_major} this gives
+\[
+\int_0^\infty \big|\sigma_{\mathrm{abs},-}^{\mathrm{Gal}} - \sigma_{\mathrm{abs},+}^{\mathrm{Gal}}\big|\,d\lambda \;\le\; 8\pi^3 R^3\,\frac{\Gnr}{\sqrt{1+\Gnr^2}} .
+\]
+This is the bound in Figure~\ref{fig:broadband}(b). By the mirror symmetry explained after~\eqref{eq:thm4_purcell}, the emission cross section for one circular polarization is the absorption cross section for the other, $\sigma_{\mathrm{em},\pm}=\sigma_{\mathrm{abs},\mp}$, so the left-hand side is the integral of $|\sigma_{\mathrm{em}}-\sigma_{\mathrm{abs}}|$.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Kong1972}
+Jin~Au Kong.
+\newblock Theorems of bianisotropic media.
+\newblock {\em Proc. IEEE}, 60(9):1036--1046, 1972.
+\newblock \href{https://doi.org/10.1109/PROC.1972.8851}{\nolinkurl{doi:10.1109/PROC.1972.8851}}.
+
+\bibitem{Asadchy2020}
+Viktar~S. Asadchy, Mohammad~S. Mirmoosa, Ana D{\'i}az-Rubio, Shanhui Fan, and
+  Sergei~A. Tretyakov.
+\newblock Tutorial on electromagnetic nonreciprocity and its origins.
+\newblock {\em Proc. IEEE}, 108(10):1684--1727, 2020.
+\newblock \href{https://doi.org/10.1109/JPROC.2020.3012381}{\nolinkurl{doi:10.1109/JPROC.2020.3012381}}.
+
+\bibitem{Carlin1955}
+Herbert~J. Carlin.
+\newblock On the physical realizability of linear non-reciprocal networks.
+\newblock {\em Proc. IRE}, 43(5):608--616, 1955.
+\newblock \href{https://doi.org/10.1109/JRPROC.1955.278106}{\nolinkurl{doi:10.1109/JRPROC.1955.278106}}.
+
+\bibitem{Jalas2013}
+Dirk Jalas, Alexander Petrov, Manfred Eich, Wolfgang Freude, Shanhui Fan,
+  Zongfu Yu, Roel Baets, Milo{\v{s}} Popovi{\'c}, Andrea Melloni, John~D.
+  Joannopoulos, Mathias Vanwolleghem, Christopher~R. Doerr, and Hagen Renner.
+\newblock What is---and what is not---an optical isolator.
+\newblock {\em Nat. Photonics}, 7:579--582, 2013.
+\newblock \href{https://doi.org/10.1038/nphoton.2013.185}{\nolinkurl{doi:10.1038/nphoton.2013.185}}.
+
+\bibitem{Yan2020}
+Wei Yan, Yucong Yang, Shuyuan Liu, Yan Zhang, Shuang Xia, Tongtong Kang, Weihao
+  Yang, Jun Qin, Longjiang Deng, and Lei Bi.
+\newblock Waveguide-integrated high-performance magneto-optical isolators and
+  circulators on silicon nitride platforms.
+\newblock {\em Optica}, 7(11):1555--1562, 2020.
+\newblock \href{https://doi.org/10.1364/OPTICA.408458}{\nolinkurl{doi:10.1364/OPTICA.408458}}.
+
+\bibitem{Ren2026}
+Zhenyuan Ren, Di~Wu, Tianchi Zhang, Yizhi Chen, Junxian Wang, Zixuan Wei, Jun
+  Qin, and Lei Bi.
+\newblock 1.2 {dB} insertion loss in a monolithically integrated silicon
+  {Mach-Zehnder} optical isolator using stoichiometric {Ce:YIG}.
+\newblock \href{https://arxiv.org/abs/2611.30501}{arXiv:2611.30501}, 2026.
+
+\bibitem{ZhuFan2014}
+Linxiao Zhu and Shanhui Fan.
+\newblock Near-complete violation of detailed balance in thermal radiation.
+\newblock {\em Phys. Rev. B}, 90(22):220301(R), 2014.
+\newblock \href{https://doi.org/10.1103/PhysRevB.90.220301}{\nolinkurl{doi:10.1103/PhysRevB.90.220301}}.
+
+\bibitem{GuoFan2022}
+Cheng Guo, Bo~Zhao, and Shanhui Fan.
+\newblock Adjoint {Kirchhoff's} law and general symmetry implications for all
+  thermal emitters.
+\newblock {\em Phys. Rev. X}, 12(2):021023, 2022.
+\newblock \href{https://doi.org/10.1103/PhysRevX.12.021023}{\nolinkurl{doi:10.1103/PhysRevX.12.021023}}.
+
+\bibitem{Shayegan2023}
+Komron~J. Shayegan, Souvik Biswas, Bo~Zhao, Shanhui Fan, and Harry~A. Atwater.
+\newblock Direct observation of the violation of {Kirchhoff's} law of thermal
+  radiation.
+\newblock {\em Nat. Photonics}, 17:891--896, 2023.
+\newblock \href{https://doi.org/10.1038/s41566-023-01261-6}{\nolinkurl{doi:10.1038/s41566-023-01261-6}}.
+
+\bibitem{Pajovic2024}
+Simo Pajovic, Yoichiro Tsurimaki, Xin Qian, Gang Chen, and Svetlana~V.
+  Boriskina.
+\newblock Nonreciprocal reflection of mid-infrared light by highly doped {InAs}
+  at low magnetic fields.
+\newblock \href{https://arxiv.org/abs/2410.06596}{arXiv:2410.06596}, 2024.
+
+\bibitem{CuiRaman2026}
+Daniel Cui and Aaswath~P. Raman.
+\newblock Magneto-optic perturbation theory for near-complete violation of
+  {Kirchhoff's} law of thermal emission at low magnetic fields.
+\newblock \href{https://arxiv.org/abs/2603.23538}{arXiv:2603.23538}, 2026.
+
+\bibitem{Christiansen2026}
+Mason Christiansen, Jae~S. Hwang, Yi~Jie Lin, Aryan Zaveri, Tianjun Li, Daniel
+  Cui, Baolai Liang, and Aaswath~P. Raman.
+\newblock Experimental demonstration of dual-polarization nonreciprocal thermal
+  emission at moderate magnetic fields.
+\newblock \href{https://arxiv.org/abs/2611.07564}{arXiv:2611.07564}, 2026.
+
+\bibitem{Jiang2026}
+Yiyang Jiang, Yufei Zhao, Linxiao Zhu, and Binghai Yan.
+\newblock Designing strong and broadband nonreciprocal thermal radiation in
+  magnetic topological materials.
+\newblock \href{https://arxiv.org/abs/2606.14861}{arXiv:2606.14861}, 2026.
+
+\bibitem{ZhuFan2016}
+Linxiao Zhu and Shanhui Fan.
+\newblock Persistent directional current at equilibrium in nonreciprocal
+  many-body near field electromagnetic heat transfer.
+\newblock {\em Phys. Rev. Lett.}, 117(13):134303, 2016.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.117.134303}{\nolinkurl{doi:10.1103/PhysRevLett.117.134303}}.
+
+\bibitem{Fan2020}
+Lingling Fan, Yu~Guo, Georgia~T. Papadakis, Bo~Zhao, Zhexin Zhao, Siddharth
+  Buddhiraju, Meir Orenstein, and Shanhui Fan.
+\newblock Nonreciprocal radiative heat transfer between two planar bodies.
+\newblock {\em Phys. Rev. B}, 101(8):085407, 2020.
+\newblock \href{https://doi.org/10.1103/PhysRevB.101.085407}{\nolinkurl{doi:10.1103/PhysRevB.101.085407}}.
+
+\bibitem{GuoFan2020}
+Cheng Guo and Shanhui Fan.
+\newblock Theoretical constraints on reciprocal and non-reciprocal many-body
+  radiative heat transfer.
+\newblock {\em Phys. Rev. B}, 102(8):085401, 2020.
+\newblock \href{https://doi.org/10.1103/PhysRevB.102.085401}{\nolinkurl{doi:10.1103/PhysRevB.102.085401}}.
+
+\bibitem{Biehs2021}
+Svend-Age Biehs, Riccardo Messina, Prashanth~S. Venkataram, Alejandro~W.
+  Rodriguez, Juan~Carlos Cuevas, and Philippe Ben-Abdallah.
+\newblock Near-field radiative heat transfer in many-body systems.
+\newblock {\em Rev. Mod. Phys.}, 93(2):025009, 2021.
+\newblock \href{https://doi.org/10.1103/RevModPhys.93.025009}{\nolinkurl{doi:10.1103/RevModPhys.93.025009}}.
+
+\bibitem{Khandekar2020}
+Chinmay Khandekar, Farhad Khosravi, Zhou Li, and Zubin Jacob.
+\newblock New spin-resolved thermal radiation laws for nonreciprocal
+  bianisotropic media.
+\newblock {\em New J. Phys.}, 22(12):123005, 2020.
+\newblock \href{https://doi.org/10.1088/1367-2630/abc988}{\nolinkurl{doi:10.1088/1367-2630/abc988}}.
+
+\bibitem{Gao2021}
+Xingyu Gao, Chinmay Khandekar, Zubin Jacob, and Tongcang Li.
+\newblock Thermal equilibrium spin torque: Near-field radiative angular
+  momentum transfer in magneto-optical media.
+\newblock {\em Phys. Rev. B}, 103(12):125424, 2021.
+\newblock \href{https://doi.org/10.1103/PhysRevB.103.125424}{\nolinkurl{doi:10.1103/PhysRevB.103.125424}}.
+
+\bibitem{BenAbdallah2026}
+Philippe Ben-Abdallah.
+\newblock Radiative spin caloritronics in nonreciprocal many-body systems.
+\newblock \href{https://arxiv.org/abs/2607.22845}{arXiv:2607.22845}, 2026.
+
+\bibitem{Shah2026}
+Dhruv Shah, Kiryl Asheichyk, David Gelbwaser-Klimovsky, Noah Graham, Mehran
+  Kardar, and Matthias Kr{\"u}ger.
+\newblock Heat transfer and torque in enclosing cylindrical configurations with
+  nonreciprocal materials.
+\newblock \href{https://arxiv.org/abs/2608.24967}{arXiv:2608.24967}, 2026.
+
+\bibitem{Zhang2019}
+Yan Zhang, Qingyang Du, Chuangtang Wang, Takian Fakhrul, Shuyuan Liu, Longjiang
+  Deng, Duanni Huang, Paolo Pintus, John Bowers, Caroline~A. Ross, Juejun Hu,
+  and Lei Bi.
+\newblock Monolithic integration of broadband optical isolators for
+  polarization-diverse silicon photonics.
+\newblock {\em Optica}, 6(4):473--478, 2019.
+\newblock \href{https://doi.org/10.1364/OPTICA.6.000473}{\nolinkurl{doi:10.1364/OPTICA.6.000473}}.
+
+\bibitem{SchaugPettersen1959}
+T.~Schaug-Pettersen and A.~Tonning.
+\newblock On the optimum performance of variable and nonreciprocal networks.
+\newblock {\em IRE Trans. Circuit Theory}, 6(2):150--158, 1959.
+\newblock \href{https://doi.org/10.1109/TCT.1959.1086535}{\nolinkurl{doi:10.1109/TCT.1959.1086535}}.
+
+\bibitem{Tamagnone2014}
+Michele Tamagnone, Arya Fallahi, Juan~R. Mosig, and Julien Perruisseau-Carrier.
+\newblock Fundamental limits and near-optimal design of graphene modulators and
+  non-reciprocal devices.
+\newblock {\em Nat. Photonics}, 8:556--563, 2014.
+\newblock \href{https://doi.org/10.1038/nphoton.2014.109}{\nolinkurl{doi:10.1038/nphoton.2014.109}}.
+
+\bibitem{Mann2019}
+Sander~A. Mann, Dimitrios~L. Sounas, and Andrea Al{\`u}.
+\newblock Nonreciprocal cavities and the time--bandwidth limit.
+\newblock {\em Optica}, 6(1):104--110, 2019.
+\newblock \href{https://doi.org/10.1364/OPTICA.6.000104}{\nolinkurl{doi:10.1364/OPTICA.6.000104}}.
+
+\bibitem{Miller2017}
+David A.~B. Miller, Linxiao Zhu, and Shanhui Fan.
+\newblock Universal modal radiation laws for all thermal emitters.
+\newblock {\em Proc. Natl. Acad. Sci. U.S.A.}, 114(17):4336--4341, 2017.
+\newblock \href{https://doi.org/10.1073/pnas.1701606114}{\nolinkurl{doi:10.1073/pnas.1701606114}}.
+
+\bibitem{GuoFan2024}
+Cheng Guo and Shanhui Fan.
+\newblock Passivity constraints on the relations between transmission,
+  reflection, and absorption eigenvalues.
+\newblock \href{https://arxiv.org/abs/2410.04565}{arXiv:2410.04565}, 2024.
+
+\bibitem{Konabe2026}
+Satoru Konabe.
+\newblock Quantum geometric limit for hemispherically averaged nonreciprocity
+  in thin-film thermal emitters.
+\newblock {\em Optica}, 13:336, 2026.
+\newblock \href{https://doi.org/10.1364/OPTICA.586100}{\nolinkurl{doi:10.1364/OPTICA.586100}}.
+
+\bibitem{Molesky2020}
+Sean Molesky, Prashanth~S. Venkataram, Weiliang Jin, and Alejandro~W.
+  Rodriguez.
+\newblock Fundamental limits to radiative heat transfer: Theory.
+\newblock {\em Phys. Rev. B}, 101(3):035408, 2020.
+\newblock \href{https://doi.org/10.1103/PhysRevB.101.035408}{\nolinkurl{doi:10.1103/PhysRevB.101.035408}}.
+
+\bibitem{Venkataram2020}
+Prashanth~S. Venkataram, Sean Molesky, Weiliang Jin, and Alejandro~W.
+  Rodriguez.
+\newblock Fundamental limits to radiative heat transfer: The limited role of
+  nanostructuring in the near-field.
+\newblock {\em Phys. Rev. Lett.}, 124(1):013904, 2020.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.124.013904}{\nolinkurl{doi:10.1103/PhysRevLett.124.013904}}.
+
+\bibitem{ZhuGuoFan2018}
+Linxiao Zhu, Yu~Guo, and Shanhui Fan.
+\newblock Theory of many-body radiative heat transfer without the constraint of
+  reciprocity.
+\newblock {\em Phys. Rev. B}, 97(9):094302, 2018.
+\newblock \href{https://doi.org/10.1103/PhysRevB.97.094302}{\nolinkurl{doi:10.1103/PhysRevB.97.094302}}.
+
+\bibitem{Rozanov2000}
+Konstantin~N. Rozanov.
+\newblock Ultimate thickness to bandwidth ratio of radar absorbers.
+\newblock {\em IEEE Trans. Antennas Propag.}, 48(8):1230--1234, 2000.
+\newblock \href{https://doi.org/10.1109/8.884491}{\nolinkurl{doi:10.1109/8.884491}}.
+
+\bibitem{Purcell1969}
+Edward~M. Purcell.
+\newblock On the absorption and emission of light by interstellar grains.
+\newblock {\em Astrophys. J.}, 158:433--440, 1969.
+\newblock \href{https://doi.org/10.1086/150207}{\nolinkurl{doi:10.1086/150207}}.
+
+\bibitem{Sohl2007}
+Christian Sohl, Mats Gustafsson, and Gerhard Kristensson.
+\newblock Physical limitations on broadband scattering by heterogeneous
+  obstacles.
+\newblock {\em J. Phys. A: Math. Theor.}, 40(36):11165--11182, 2007.
+\newblock \href{https://doi.org/10.1088/1751-8113/40/36/015}{\nolinkurl{doi:10.1088/1751-8113/40/36/015}}.
+
+\bibitem{Han2026}
+Ning Han, Rui Zhao, Shuxing Yang, Mingzhu Li, Hongsheng Chen, and Yihao Yang.
+\newblock Causality sum rules in conventional scattering matrices.
+\newblock \href{https://arxiv.org/abs/2608.10427}{arXiv:2608.10427}, 2026.
+
+\bibitem{MillerMonticone2026}
+Owen~D. Miller and Francesco Monticone.
+\newblock Fundamental limits in photonics and electromagnetics: a tutorial,
+  2026.
+\newblock \href{https://arxiv.org/abs/2605.24738v2}{arXiv:2605.24738v2}.
+
+\bibitem{SounasAlu2017}
+Dimitrios~L. Sounas and Andrea Al{\`u}.
+\newblock Non-reciprocal photonics based on time modulation.
+\newblock {\em Nat. Photonics}, 11:774--783, 2017.
+\newblock \href{https://doi.org/10.1038/s41566-017-0051-x}{\nolinkurl{doi:10.1038/s41566-017-0051-x}}.
+
+\bibitem{Kruger2012}
+Matthias Kr{\"u}ger, Giuseppe Bimonte, Thorsten Emig, and Mehran Kardar.
+\newblock Trace formulas for nonequilibrium {Casimir} interactions, heat
+  radiation, and heat transfer for arbitrary objects.
+\newblock {\em Phys. Rev. B}, 86(11):115423, 2012.
+\newblock \href{https://doi.org/10.1103/PhysRevB.86.115423}{\nolinkurl{doi:10.1103/PhysRevB.86.115423}}.
+
+\bibitem{Zhang2025}
+Zhenong Zhang, Alireza Kalantari~Dehaghi, Pramit Ghosh, and Linxiao Zhu.
+\newblock Observation of strong nonreciprocal thermal emission.
+\newblock \href{https://arxiv.org/abs/2501.12947}{arXiv:2501.12947}, 2025.
+
+\bibitem{Mikhail2026}
+Abanoub Mikhail, Nikolay Solodovchenko, Sen Xu, Fan Zhang, Maksim Tumashov,
+  Mingzhao Song, Sergei Makarov, and Andrey Bogdanov.
+\newblock On-chip optical isolators.
+\newblock \href{https://arxiv.org/abs/2610.17862}{arXiv:2610.17862}, 2026.
+
+\bibitem{Monk2003}
+Peter Monk.
+\newblock {\em Finite Element Methods for Maxwell's Equations}.
+\newblock Oxford University Press, Oxford, 2003.
+\newblock \href{https://doi.org/10.1093/acprof:oso/9780198508885.001.0001}{\nolinkurl{doi:10.1093/acprof:oso/9780198508885.001.0001}}.
+
+\bibitem{Douglas1966}
+Ronald~G. Douglas.
+\newblock On majorization, factorization, and range inclusion of operators on
+  {Hilbert} space.
+\newblock {\em Proc. Amer. Math. Soc.}, 17(2):413--415, 1966.
+\newblock \href{https://doi.org/10.1090/S0002-9939-1966-0203464-1}{\nolinkurl{doi:10.1090/S0002-9939-1966-0203464-1}}.
+
+\bibitem{HornJohnson2012}
+Roger~A. Horn and Charles~R. Johnson.
+\newblock {\em Matrix Analysis}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 2012.
+\newblock \href{https://doi.org/10.1017/CBO9781139020411}{\nolinkurl{doi:10.1017/CBO9781139020411}}.
+
+\end{thebibliography}
+
+\end{document}
