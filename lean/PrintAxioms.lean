@@ -1,0 +1,77 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+public import NonreciprocalMaxwell
+
+/-!
+# Axiom Audit (`PrintAxioms`)
+
+Prints the Lean kernel axioms depended upon by every exported theorem of
+`NonreciprocalMaxwell.Paper.Statements`. Every declaration must depend only on
+Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+-/
+
+#print axioms NonreciprocalMaxwell.witness_gyrator_impedance
+#print axioms NonreciprocalMaxwell.witness_ideal_isolator_operator
+#print axioms NonreciprocalMaxwell.witness_drude_medium_nonreciprocal
+
+#print axioms NonreciprocalMaxwell.transposedMedium_isPassive
+#print axioms NonreciprocalMaxwell.nonrecTensor_transposedMedium
+#print axioms NonreciprocalMaxwell.gammaNR_transposedMedium
+#print axioms NonreciprocalMaxwell.gammaNR_uniaxial_gyrotropic
+#print axioms NonreciprocalMaxwell.theorem1_bilinear_from_poynting_lorentz
+#print axioms NonreciprocalMaxwell.theorem1_dual_bilinear_bound
+#print axioms NonreciprocalMaxwell.theorem1_douglas_factorization
+#print axioms NonreciprocalMaxwell.theorem1_paired_bloch_from_poynting_lorentz
+#print axioms NonreciprocalMaxwell.theorem1_paired_bloch_slab
+#print axioms NonreciprocalMaxwell.theorem1_drude_invariant
+#print axioms NonreciprocalMaxwell.theorem1_garnet_fom
+#print axioms NonreciprocalMaxwell.theorem1_two_port_isolator
+#print axioms NonreciprocalMaxwell.theorem1_isolator_attainment
+#print axioms NonreciprocalMaxwell.theorem1_circulator_constants
+#print axioms NonreciprocalMaxwell.theorem1_circulator_floor
+#print axioms NonreciprocalMaxwell.theorem1_circulator_attainment
+#print axioms NonreciprocalMaxwell.theorem1_terminated_3port_circulator
+
+#print axioms NonreciprocalMaxwell.theorem2_hyperbolic_law
+#print axioms NonreciprocalMaxwell.scalar_kirchhoff_ceiling
+#print axioms NonreciprocalMaxwell.theorem2_kirchhoff_ceiling
+#print axioms NonreciprocalMaxwell.theorem2_deltaMax_properties
+#print axioms NonreciprocalMaxwell.theorem2_kirchhoff_attainment
+#print axioms NonreciprocalMaxwell.scalar_relative_contrast
+#print axioms NonreciprocalMaxwell.theorem2_relative_contrast
+#print axioms NonreciprocalMaxwell.theorem2_subwavelength_dichotomy
+
+#print axioms NonreciprocalMaxwell.theorem3_nonnormal_identity
+#print axioms NonreciprocalMaxwell.theorem3_isolated_T_bound
+#print axioms NonreciprocalMaxwell.theorem3_full_U_passivity
+#print axioms NonreciprocalMaxwell.theorem3_block_factorization
+#print axioms NonreciprocalMaxwell.theorem3_operator_passivity
+#print axioms NonreciprocalMaxwell.theorem3_vmr_singular_value_ceiling
+#print axioms NonreciprocalMaxwell.theorem3_drude_zeta_dichotomy
+#print axioms NonreciprocalMaxwell.theorem3_two_body_enclosure
+#print axioms NonreciprocalMaxwell.theorem3_hilbert_resolvent_identity
+#print axioms NonreciprocalMaxwell.theorem3_hilbert_block_green_passivity
+#print axioms NonreciprocalMaxwell.theorem3_hilbert_three_body_and_remark2
+#print axioms NonreciprocalMaxwell.theorem3_resolvent_identity
+#print axioms NonreciprocalMaxwell.theorem3_block_green_passivity
+#print axioms NonreciprocalMaxwell.remark2_loewner_sandwich
+#print axioms NonreciprocalMaxwell.theorem3_three_body_and_remark2
+
+#print axioms NonreciprocalMaxwell.elem_one_sub_sq_le_two_abs_log
+#print axioms NonreciprocalMaxwell.theorem4_rozanov_gyrotropic_linear
+#print axioms NonreciprocalMaxwell.theorem4_faraday_paired_product
+#print axioms NonreciprocalMaxwell.theorem4_rozanov_gyrotropic_circular
+#print axioms NonreciprocalMaxwell.theorem4_weyl_tm_mu_eff
+#print axioms NonreciprocalMaxwell.theorem4_hall_pole_divergence
+#print axioms NonreciprocalMaxwell.theorem4_spherical_wave_truncation
+#print axioms NonreciprocalMaxwell.theorem4_static_tellegen_cancellation
+#print axioms NonreciprocalMaxwell.theorem4_purcell_gyrotropic
+
+#print axioms NonreciprocalMaxwell.hilbert_schmidt_adjoint_norm_eq
+#print axioms NonreciprocalMaxwell.theorem5_trace_balance
+#print axioms NonreciprocalMaxwell.theorem5_axisymmetric_torque_ceiling
+#print axioms NonreciprocalMaxwell.theorem5_axisymmetric_torque_operator
+#print axioms NonreciprocalMaxwell.theorem5_rayleigh_drude_sphere_attainment
+#print axioms NonreciprocalMaxwell.theorem5_chiral_spin_kirchhoff
+#print axioms NonreciprocalMaxwell.theorem5_chiral_spin_cross_section
